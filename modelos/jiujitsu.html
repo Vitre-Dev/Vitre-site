@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário do Tatame · Maré Jiu-Jitsu | Projeto conceito Vitre</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Oswald:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#f2ecdf;--paper2:#ebe3d2;--ink:#171512;--muted:#5a544a;--accent:#a3201a;--on-accent:#fff;--card:#ebe3d2;--line:#cbc1ad;--r:0;--menu:#f2ecdf;--map-filter:grayscale(1) sepia(.25) contrast(.95)}
+body{font-family:'Source Serif 4',Georgia,serif;font-size:1.02rem;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:3px 3px}
+.wrap{max-width:1180px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:1.08}
+.k{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:.74rem;color:var(--accent)}
+.rule2{border:0;border-top:3px double var(--ink)}
+.demo{font-family:Oswald,sans-serif;letter-spacing:1px}
+
+/* Cabeçalho do jornal */
+.mast{text-align:center;padding:26px 0 0}
+.mast .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.72rem;color:var(--muted);padding-bottom:10px}
+.mast .box{border:1px solid var(--ink);padding:6px 10px;max-width:220px;text-align:left;line-height:1.35}
+.mast .box b{color:var(--accent)}
+.mast h1{font-family:UnifrakturMaguntia,'Playfair Display',serif;font-weight:400;font-size:clamp(3rem,10vw,7.4rem);line-height:1;letter-spacing:1px;margin:4px 0 6px}
+.mast .sub{font-style:italic;color:var(--muted);margin-bottom:14px}
+.edline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:7px 2px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.74rem}
+
+/* Barra de seções (fixa) */
+header.top{background:var(--bg);border-bottom:2px solid var(--ink)}
+header.top .wrap{height:52px}
+header nav{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.8rem;color:var(--ink);gap:22px}
+header .brand{font-family:UnifrakturMaguntia,serif;font-size:1.5rem;opacity:0;transition:.3s}
+header.top.scrolled .brand{opacity:1}
+header .btn{padding:9px 16px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.8rem}
+
+/* Plantão */
+.plantao{display:flex;align-items:stretch;border-bottom:1px solid var(--ink);overflow:hidden;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+.plantao b{background:var(--accent);color:#fff;padding:9px 14px;white-space:nowrap;position:relative;z-index:1}
+.plantao .run{white-space:nowrap;padding:9px 0;overflow:hidden;flex:1}
+.plantao .run span{display:inline-block;padding-left:100%;animation:corre 38s linear infinite}
+@keyframes corre{to{transform:translateX(-100%)}}
+
+section{padding:56px 0}
+.sec-t{display:flex;align-items:baseline;gap:14px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-bottom:30px}
+.sec-t h2{font-size:clamp(1.5rem,3vw,2rem)}
+.sec-t span{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;color:var(--muted);margin-left:auto;text-align:right}
+
+/* Capa */
+.capa{display:grid;grid-template-columns:2.1fr 1fr;gap:0;padding-top:34px}
+.capa .main{padding-right:30px;border-right:1px solid var(--ink)}
+.capa .side{padding-left:28px}
+.manchete{font-size:clamp(2.3rem,5.4vw,4.4rem);letter-spacing:-.5px;margin:8px 0 14px}
+.linha-fina{font-size:1.25rem;font-style:italic;color:var(--muted);margin-bottom:16px;line-height:1.45}
+.byline{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.72rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;margin-bottom:20px;color:var(--muted)}
+.foto{position:relative;margin-bottom:8px;border:1px solid var(--ink);overflow:hidden;background:#cfc6b4}
+.foto img{width:100%;height:380px;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(1.02)}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(23,21,18,.45) 1px,transparent 1.3px) 0 0/4px 4px;mix-blend-mode:multiply;pointer-events:none}
+.legenda{font-size:.85rem;color:var(--muted);font-style:italic;margin-bottom:22px}
+.legenda b{font-style:normal;color:var(--ink)}
+.cols{column-count:2;column-gap:30px;column-rule:1px solid var(--line);text-align:justify;hyphens:auto}
+.cols p{margin-bottom:12px}
+.drop::first-letter{float:left;font-family:'Playfair Display',serif;font-weight:900;font-size:4.4rem;line-height:.82;padding:6px 8px 0 0;color:var(--accent)}
+.cols .olho{column-span:none;break-inside:avoid;font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:1.35rem;line-height:1.3;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin:16px 0;text-align:left}
+.cta-capa{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.2px;font-weight:500}
+.btn.line{border-color:var(--ink)}
+
+.side h3{font-size:1.35rem;margin:6px 0 8px}
+.side .nota{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.side .nota p{font-size:.95rem;color:var(--muted)}
+.numeros{border:2px solid var(--ink);padding:16px 18px;margin-bottom:18px;background:var(--paper2)}
+.numeros .k{display:block;text-align:center;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px;color:var(--ink)}
+.numeros div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dotted var(--muted);padding:6px 0;font-size:.92rem}
+.numeros div:last-child{border:0}
+.numeros b{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--accent)}
+.tempo{text-align:center;border:1px solid var(--ink);padding:14px;font-size:.92rem}
+.tempo strong{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;line-height:1}
+
+/* Turmas */
+.turmas{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.turma{padding:18px 20px 22px;border-right:1px solid var(--line)}
+.turma:last-child{border-right:0}
+.turma h3{font-size:1.4rem;margin:6px 0 8px}
+.turma p{font-size:.95rem;color:var(--muted);text-align:justify;hyphens:auto}
+.turma .idade{display:inline-block;margin-top:12px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.75rem;border:1px solid var(--ink);padding:3px 8px}
+
+/* Grade */
+.grade-wrap{overflow-x:auto;border:2px solid var(--ink)}
+.grade{width:100%;border-collapse:collapse;min-width:720px;font-size:.92rem}
+.grade th,.grade td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.grade thead th{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grade tbody th{font-family:'Playfair Display',serif;font-size:1.1rem;white-space:nowrap;background:var(--paper2)}
+.grade td span{display:block;font-size:.78rem;color:var(--muted);font-style:italic}
+.grade .hoje{background:#f7d9d6}
+.grade thead th.hoje{background:var(--accent);border-color:var(--accent)}
+.grade thead th.hoje::after{content:" · hoje"}
+.grade-nota{font-size:.88rem;color:var(--muted);font-style:italic;margin-top:10px}
+
+/* Faixas */
+.faixas{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink)}
+.faixa{padding:18px 16px;border-right:1px solid var(--line)}
+.faixa:last-child{border-right:0}
+.faixa .f{height:22px;border:1px solid var(--ink);position:relative;margin-bottom:12px}
+.faixa .f::after{content:"";position:absolute;right:16%;top:-1px;bottom:-1px;width:22%;background:#111;border-left:2px solid #fff;border-right:2px solid #fff}
+.faixa.preta .f::after{background:var(--accent)}
+.faixa h3{font-size:1.15rem}
+.faixa p{font-size:.88rem;color:var(--muted)}
+
+/* Opinião + Perfil */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.duo>div{padding:0 30px}
+.duo>div:first-child{padding-left:0;border-right:1px solid var(--ink)}
+.duo>div:last-child{padding-right:0}
+.perfil{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.retrato{width:150px;height:190px;border:1px solid var(--ink);background:repeating-linear-gradient(45deg,var(--paper2) 0 6px,#ddd3bf 6px 12px);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:var(--ink)}
+.qa p{margin-bottom:10px;font-size:.96rem}
+.qa b{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;color:var(--accent)}
+.editorial h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:6px 0 14px}
+.editorial p{margin-bottom:12px;text-align:justify;hyphens:auto}
+.assina{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;color:var(--muted)}
+
+/* Classificados (planos) */
+.class{background:var(--paper2);border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+.anuncios{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.anuncio{border:2px solid var(--ink);padding:20px;background:var(--bg);display:flex;flex-direction:column}
+.anuncio.destaque{border-width:4px;outline:1px solid var(--ink);outline-offset:4px}
+.anuncio .tit{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:2px;font-weight:600;font-size:1rem;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:10px}
+.anuncio .preco{font-family:'Playfair Display',serif;font-weight:900;font-size:2.6rem;line-height:1;margin:6px 0}
+.anuncio .preco small{font-family:'Source Serif 4',serif;font-weight:400;font-size:.95rem;color:var(--muted)}
+.anuncio ul{list-style:none;flex:1;margin:10px 0 18px;font-size:.95rem}
+.anuncio li{padding:4px 0;border-bottom:1px dotted var(--line)}
+.anuncio li::before{content:"■ ";color:var(--accent);font-size:.7rem}
+.anuncio .selo{align-self:flex-start;background:var(--accent);color:#fff;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.72rem;padding:3px 8px;margin-bottom:8px}
+.miudos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1px solid var(--ink)}
+.miudos div{padding:12px 14px;font-size:.88rem;border-right:1px solid var(--line)}
+.miudos div:last-child{border:0}
+.miudos b{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.78rem;display:block}
+
+/* Cartas */
+.cartas{column-count:3;column-gap:30px;column-rule:1px solid var(--line)}
+.carta{break-inside:avoid;margin-bottom:24px}
+.carta p{font-style:italic}
+.carta p::before{content:"“";font-family:'Playfair Display',serif;font-size:2.4rem;line-height:0;vertical-align:-.45em;color:var(--accent);margin-right:2px}
+.carta span{display:block;margin-top:6px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px;font-size:.74rem;color:var(--muted)}
+
+/* Glossário */
+.glossario{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
+.glossario dt{font-family:'Playfair Display',serif;font-weight:900;font-size:1.15rem;border-top:1px solid var(--line);padding-top:10px}
+.glossario dd{color:var(--muted);font-size:.93rem;margin-bottom:12px}
+
+/* Tira-dúvidas */
+.faq{max-width:none}
+.faq summary{font-family:'Playfair Display',serif;font-size:1.1rem}
+
+/* Contato */
+.contact h3{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.contact li b{font-family:Oswald,sans-serif;font-weight:500}
+.map{border:2px solid var(--ink)}
+
+.expediente{border-top:3px double var(--ink);padding:26px 0 34px;font-size:.85rem;color:var(--muted)}
+.expediente .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.expediente b{font-family:UnifrakturMaguntia,serif;font-weight:400;font-size:1.4rem;color:var(--ink)}
+
+@media (max-width:900px){
+  .mast .box{display:none}
+  .mast .top{justify-content:center}
+  .capa,.duo{grid-template-columns:1fr}
+  .capa .main{padding-right:0;border-right:0;border-bottom:1px solid var(--ink);padding-bottom:28px}
+  .capa .side{padding-left:0;padding-top:24px}
+  .duo>div,.duo>div:first-child{padding:0;border:0}
+  .duo>div:first-child{border-bottom:1px solid var(--ink);padding-bottom:28px;margin-bottom:28px}
+  .turmas{grid-template-columns:1fr 1fr}
+  .turma:nth-child(2){border-right:0}
+  .turma:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .faixas{grid-template-columns:1fr 1fr}
+  .faixa{border-bottom:1px solid var(--line)}
+  .anuncios,.glossario{grid-template-columns:1fr}
+  .miudos{grid-template-columns:1fr 1fr}
+  .cartas{column-count:2}
+  .foto img{height:280px}
+  header .brand{opacity:1;font-size:1.3rem}
+}
+@media (max-width:600px){
+  .cols{column-count:1}
+  .turmas,.faixas,.miudos{grid-template-columns:1fr}
+  .turma{border-right:0;border-bottom:1px solid var(--line)}
+  .cartas{column-count:1}
+  .perfil{grid-template-columns:1fr}
+  .edline span:nth-child(3){display:none}
+  .sec-t{flex-wrap:wrap}
+  .sec-t span{margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body data-nicho="academia de jiu-jitsu">
+<div class="demo">Projeto conceito criado pela <a href="../index.html">Vitre</a> · academia fictícia</div>
+
+<div class="mast"><div class="wrap">
+  <div class="top">
+    <div class="box"><b>Previsão:</b> 100% de chance de suor no tatame</div>
+    <div>Fundado em 2012 · Distribuição gratuita</div>
+    <div class="box"><b>Preço:</b> a primeira aula é por nossa conta</div>
+  </div>
+  <h1>Diário do Tatame</h1>
+  <p class="sub">O jornal oficial da Maré Jiu-Jitsu · notícias de quem treina, para quem quer começar</p>
+  <div class="edline"><span>Edição nº <span id="edicao">547</span></span><span id="data">Edição de hoje</span><span>Asa Norte · Brasília</span></div>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a href="#" class="brand" aria-label="Diário do Tatame, voltar ao topo">Diário do Tatame</a>
+  <nav><a href="#capa">Capa</a><a href="#turmas">Turmas</a><a href="#grade">Programação</a><a href="#faixas">Faixas</a><a href="#classificados">Classificados</a><a href="#contato">Endereço</a></nav>
+  <a class="btn fill wa hide-m" href="#">Aula grátis</a>
+  <button class="burger" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<div class="plantao" aria-label="Últimas notícias"><b>Plantão</b><div class="run"><span>Turma kids abre vagas para 4 a 12 anos &nbsp;◆&nbsp; Equipe traz 14 medalhas do estadual &nbsp;◆&nbsp; Nova turma feminina às terças e quintas, 19h &nbsp;◆&nbsp; Aulão aberto de no-gi todo sábado &nbsp;◆&nbsp; Kimono de presente no plano anual &nbsp;◆&nbsp; Primeira aula sem custo: é só chamar no WhatsApp</span></div></div>
+
+<main>
+<section id="capa" style="padding-top:0"><div class="wrap capa">
+  <article class="main rv">
+    <span class="k">Manchete · Comportamento</span>
+    <h2 class="manchete">Iniciante sem preparo físico faz a primeira aula e volta na semana seguinte</h2>
+    <p class="linha-fina">Ninguém precisa “entrar em forma antes de começar”. Na Maré, o treino se adapta a você, e o fôlego vem com o tempo.</p>
+    <div class="byline">Por Redação do Tatame · Leitura de 2 minutos</div>
+    <figure>
+      <div class="foto"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=1200&q=70" alt="Atletas treinando luta no tatame"></div>
+      <figcaption class="legenda"><b>Treino de segunda à noite.</b> As turmas iniciantes começam com técnica e só depois partem para o rola. Foto ilustrativa.</figcaption>
+    </figure>
+    <div class="cols">
+      <p class="drop">Ele chegou de tênis, sem kimono e com a pergunta que quase todo mundo faz na porta da academia: “preciso estar em forma para começar?”. A resposta da equipe foi a mesma de sempre: não. Na primeira aula, ninguém luta com ninguém. O professor apresenta o aquecimento, ensina a cair sem se machucar e mostra duas ou três posições básicas.</p>
+      <p>O kimono é emprestado na aula experimental. Bastam roupa confortável, uma garrafa de água e vontade de aprender. O ritmo é de cada um, e os alunos mais graduados ajudam os novatos nos exercícios.</p>
+      <p class="olho">“Aqui o faixa-branca é tratado como o futuro faixa-preta que ele vai ser.”</p>
+      <p>Depois de algumas semanas, o corpo acompanha: mais fôlego, mais força e uma cabeça mais tranquila no fim do dia. O jiu-jitsu é uma arte de alavancas, e quem é menor aprende a usar a técnica a seu favor.</p>
+      <p>Quer ser a próxima notícia? A primeira aula é gratuita e pode ser agendada pelo WhatsApp em qualquer turma da grade.</p>
+    </div>
+    <div class="cta-capa"><a class="btn fill wa" href="#">Agendar aula experimental</a><a class="btn line" href="#grade">Ver a programação</a></div>
+  </article>
+
+  <aside class="side">
+    <div class="numeros rv">
+      <span class="k">A Maré em números</span>
+      <div><span>Alunos no tatame</span><b>230</b></div>
+      <div><span>Faixas-pretas formados</span><b>18</b></div>
+      <div><span>Aulas por semana</span><b>32</b></div>
+      <div><span>Medalhas em 2026</span><b>61</b></div>
+    </div>
+    <div class="nota rv">
+      <span class="k">Esporte</span>
+      <h3>Equipe sobe ao pódio 14 vezes no estadual</h3>
+      <p>Foram 6 ouros, 5 pratas e 3 bronzes, com destaque para a categoria master, que trouxe metade das medalhas.</p>
+    </div>
+    <div class="nota rv">
+      <span class="k">Família</span>
+      <h3>Kids aprendem disciplina antes da finalização</h3>
+      <p>Aulas lúdicas para crianças de 4 a 12 anos trabalham coordenação, respeito e confiança contra o bullying.</p>
+    </div>
+    <div class="tempo rv"><span class="k">Próxima aula</span><strong id="prox">19h</strong><span id="prox-t">Adulto iniciante</span></div>
+  </aside>
+</div></section>
+
+<section id="turmas" style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Caderno de Turmas</h2><span>Para cada idade e objetivo</span></div>
+  <div class="turmas">
+    <article class="turma rv"><span class="k">Infantil</span><h3>Maré Kids</h3><p>Brincadeiras que ensinam a cair, a se defender e a respeitar o colega. Turmas separadas por idade e professor dedicado.</p><span class="idade">4 a 12 anos</span></article>
+    <article class="turma rv"><span class="k">Iniciantes</span><h3>Adulto Fundamentos</h3><p>Do zero, sem pressa. Técnica explicada passo a passo, rola controlado e foco em evoluir com segurança.</p><span class="idade">A partir de 13 anos</span></article>
+    <article class="turma rv"><span class="k">Elas no tatame</span><h3>Feminino</h3><p>Ambiente acolhedor só para mulheres, com defesa pessoal e técnica de jiu-jitsu. Ótima porta de entrada.</p><span class="idade">Todas as idades</span></article>
+    <article class="turma rv"><span class="k">Graduados</span><h3>Avançado e No-Gi</h3><p>Treinos intensos, preparação para campeonatos e aulas sem kimono, de bermuda e rash guard.</p><span class="idade">Faixa azul em diante</span></article>
+  </div>
+</div></section>
+
+<section id="grade" style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Programação da Semana</h2><span>Horários das aulas</span></div>
+  <div class="grade-wrap rv"><table class="grade">
+    <thead><tr><th>Horário</th><th data-d="1">Segunda</th><th data-d="2">Terça</th><th data-d="3">Quarta</th><th data-d="4">Quinta</th><th data-d="5">Sexta</th><th data-d="6">Sábado</th></tr></thead>
+    <tbody>
+      <tr><th>7h</th><td>Fundamentos</td><td>Avançado</td><td>Fundamentos</td><td>Avançado</td><td>Fundamentos</td><td rowspan="2">Aulão aberto<span>9h · todas as faixas</span></td></tr>
+      <tr><th>12h</th><td>Todas as faixas</td><td>No-Gi</td><td>Todas as faixas</td><td>No-Gi</td><td>Todas as faixas</td></tr>
+      <tr><th>17h30</th><td>Kids<span>4 a 7 anos</span></td><td>Kids<span>8 a 12 anos</span></td><td>Kids<span>4 a 7 anos</span></td><td>Kids<span>8 a 12 anos</span></td><td>Kids<span>todas as idades</span></td><td>No-Gi<span>11h</span></td></tr>
+      <tr><th>19h</th><td>Fundamentos</td><td>Feminino</td><td>Fundamentos</td><td>Feminino</td><td>Fundamentos</td><td>—</td></tr>
+      <tr><th>20h30</th><td>Avançado</td><td>Competição</td><td>Avançado</td><td>Competição</td><td>Rola livre</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="grade-nota">Domingo o tatame descansa. A coluna de hoje aparece destacada em vermelho.</p>
+</div></section>
+
+<section id="faixas" style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Guia das Faixas</h2><span>Recorte e guarde</span></div>
+  <div class="faixas rv">
+    <div class="faixa"><div class="f" style="background:#fff"></div><h3>Branca</h3><p>O começo de tudo. Postura, quedas, fugas e as primeiras posições.</p></div>
+    <div class="faixa"><div class="f" style="background:#2b59a8"></div><h3>Azul</h3><p>Os fundamentos viram reflexo. Começa a montar o próprio jogo.</p></div>
+    <div class="faixa"><div class="f" style="background:#6a3d8f"></div><h3>Roxa</h3><p>Técnica refinada e repertório amplo. Muitos já ajudam nas aulas.</p></div>
+    <div class="faixa"><div class="f" style="background:#6b4423"></div><h3>Marrom</h3><p>Precisão e controle. A reta final antes do grau máximo de aluno.</p></div>
+    <div class="faixa preta"><div class="f" style="background:#111"></div><h3>Preta</h3><p>Não é o fim, é o início de outra jornada: ensinar.</p></div>
+  </div>
+  <p class="grade-nota">Os graus (listras) marcam a evolução dentro de cada faixa. Graduações duas vezes por ano.</p>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Opinião &amp; Perfil</h2><span>Quem conduz o treino</span></div>
+  <div class="duo">
+    <div class="editorial rv">
+      <span class="k">Editorial</span>
+      <h3>O tatame é o lugar onde o ego aprende a bater</h3>
+      <p>Todo mundo vai ser finalizado um dia. O iniciante, o campeão, o professor. No jiu-jitsu, bater (dar os três tapinhas que encerram a luta) não é derrota: é parte do aprendizado e sinal de respeito pelo próprio corpo.</p>
+      <p>É por isso que a Maré cuida tanto do ambiente. Aqui o treino é forte, mas ninguém se machuca por vaidade. O colega de hoje é quem vai te ajudar a passar de faixa amanhã.</p>
+      <p class="assina">— A direção da Maré Jiu-Jitsu</p>
+    </div>
+    <div class="rv">
+      <span class="k">Perfil</span>
+      <div class="perfil" style="margin-top:10px">
+        <div class="retrato" aria-hidden="true">RM</div>
+        <div class="qa">
+          <h3 style="font-size:1.5rem;margin-bottom:4px">Rafael Moura</h3>
+          <p class="assina" style="margin-bottom:12px">Professor responsável · faixa-preta 3º grau</p>
+          <p><b>Como começou?</b><br>Aos 15 anos, levado por um amigo. Fui para uma aula e nunca mais saí.</p>
+          <p><b>O que mais gosta de ensinar?</b><br>Iniciantes. Ver alguém perder o medo do tatame é o melhor da profissão.</p>
+          <p><b>Um conselho?</b><br>Constância vale mais que intensidade. Duas aulas por semana, todo mês, mudam tudo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="classificados" class="class"><div class="wrap">
+  <div class="sec-t rv"><h2>Classificados</h2><span>Planos e mensalidades</span></div>
+  <div class="anuncios">
+    <div class="anuncio rv"><div class="tit">Procura-se: 2x por semana</div><div class="preco">R$ 159<small>/mês</small></div><ul><li>Duas aulas por semana</li><li>Qualquer turma da grade</li><li>Sem taxa de matrícula</li></ul><a class="btn line wa" href="#">Responder anúncio</a></div>
+    <div class="anuncio destaque rv"><span class="selo">Mais procurado</span><div class="tit">Vende-se: tatame livre</div><div class="preco">R$ 219<small>/mês</small></div><ul><li>Aulas ilimitadas, com ou sem kimono</li><li>Aulão de sábado incluso</li><li>Kimono de presente no plano anual</li><li>Desconto para família</li></ul><a class="btn fill wa" href="#">Responder anúncio</a></div>
+    <div class="anuncio rv"><div class="tit">Oferece-se: Maré Kids</div><div class="preco">R$ 179<small>/mês</small></div><ul><li>Três aulas por semana</li><li>Turmas por faixa etária</li><li>Graduação semestral para crianças</li></ul><a class="btn line wa" href="#">Responder anúncio</a></div>
+  </div>
+  <div class="miudos rv">
+    <div><b>Aula experimental</b>Gratuita, kimono emprestado.</div>
+    <div><b>Irmãos e casais</b>15% de desconto no segundo plano.</div>
+    <div><b>Kimonos</b>À venda na recepção, do infantil ao A4.</div>
+    <div><b>Visitantes</b>Diária para faixas de outras equipes.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-t rv"><h2>Cartas dos Leitores</h2><span>Quem treina, conta</span></div>
+  <div class="cartas">
+    <div class="carta rv"><p>Comecei aos 41 anos achando que era tarde. Hoje sou faixa azul e treino com meu filho no sábado.</p><span>Marcelo T. · aluno há 3 anos</span></div>
+    <div class="carta rv"><p>A turma feminina me deu coragem. Ambiente seguro, professoras atenciosas e muita risada no meio do treino.</p><span>Juliana R. · aluna há 1 ano</span></div>
+    <div class="carta rv"><p>Meu filho era tímido e hoje cumprimenta todo mundo na entrada. O jiu-jitsu fez mais que qualquer conselho meu.</p><span>Patrícia L. · mãe de aluno kids</span></div>
+    <div class="carta rv"><p>Já treinei em outras academias e nunca vi um cuidado tão grande com quem está começando.</p><span>Diego S. · faixa roxa</span></div>
+    <div class="carta rv"><p>Perdi 12 quilos sem perceber. Eu só queria aprender a lutar, o resto veio junto.</p><span>André F. · aluno há 2 anos</span></div>
+    <div class="carta rv"><p>Horários que cabem na rotina, inclusive no almoço. Para quem trabalha, isso faz toda a diferença.</p><span>Camila B. · aluna há 6 meses</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Dicionário do Tatame</h2><span>Para não ficar perdido na primeira aula</span></div>
+  <dl class="glossario rv">
+    <div><dt>Oss</dt><dd>Cumprimento de respeito. Serve para dizer olá, obrigado e “entendi”.</dd><dt>Rola</dt><dd>O treino de luta livre, no fim da aula, em ritmo combinado com o parceiro.</dd></div>
+    <div><dt>Guarda</dt><dd>Posição em que você está por baixo, controlando o adversário com as pernas.</dd><dt>Raspagem</dt><dd>Inverter a posição: sair de baixo e ficar por cima.</dd></div>
+    <div><dt>Passagem</dt><dd>Vencer as pernas de quem está na guarda e chegar ao controle lateral.</dd><dt>Bater</dt><dd>Dar três tapinhas para encerrar a luta. Sem vergonha nenhuma.</dd></div>
+  </dl>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Tira-Dúvidas</h2><span>O leitor pergunta</span></div>
+  <div class="faq rv">
+    <details><summary>Preciso comprar kimono para a primeira aula?</summary><p>Não. Emprestamos um kimono na aula experimental. Se gostar, você pode comprar o seu na recepção ou trazer de casa.</p></details>
+    <details><summary>Tenho mais de 40 anos. Ainda dá tempo?</summary><p>Dá, e muita gente começa nessa idade. A turma de fundamentos respeita o ritmo de cada aluno e o rola é sempre combinado.</p></details>
+    <details><summary>Jiu-jitsu machuca muito?</summary><p>Com orientação e parceiros responsáveis, o risco é baixo. Ensinamos desde o primeiro dia a cair, a bater e a respeitar o limite do outro.</p></details>
+    <details><summary>Com quantos anos a criança pode começar?</summary><p>A partir dos 4 anos. As aulas são lúdicas e adaptadas por faixa etária.</p></details>
+  </div>
+</div></section>
+
+<section id="contato" style="padding-top:10px"><div class="wrap">
+  <div class="sec-t rv"><h2>Onde Encontrar</h2><span>Endereço e contato</span></div>
+  <div class="contact">
+    <div class="rv"><span class="k">Venha conhecer</span><h3>Sua primeira aula sai na próxima edição</h3>
+      <ul><li><b>Endereço</b>SCLN 000, Bloco X · Asa Norte, Brasília</li><li><b>Horário</b>Segunda a sexta, 7h às 22h · Sábado, 9h às 12h</li><li><b>Estrutura</b>Tatame de 200 m², vestiários e estacionamento</li></ul>
+      <a class="btn fill wa" href="#">Falar no WhatsApp</a></div>
+    <iframe class="map rv" src="https://maps.google.com/maps?q=Asa%20Norte%2C%20Bras%C3%ADlia&z=14&output=embed" loading="lazy" title="Mapa"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer class="expediente"><div class="wrap">
+  <span><b>Diário do Tatame</b><br>© <span id="ano"></span> Maré Jiu-Jitsu (academia fictícia). Todos os direitos reservados.</span>
+  <span>Expediente: site criado por <a href="../index.html" style="text-decoration:underline">Vitre Sites</a></span>
+</div></footer>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  var hoje = new Date();
+  var d = document.getElementById("data");
+  if (d) {
+    var s = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    d.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  // Número da edição avança um por semana desde a fundação fictícia
+  var ed = document.getElementById("edicao");
+  if (ed) ed.textContent = Math.floor((hoje - new Date(2012, 0, 2)) / 6048e5);
+
+  // Destaca a coluna de hoje na programação
+  var dia = hoje.getDay();
+  var th = document.querySelector('.grade th[data-d="' + dia + '"]');
+  if (th) {
+    var col = th.cellIndex;
+    th.classList.add("hoje");
+    document.querySelectorAll(".grade tbody tr").forEach(function (tr, i) {
+      // O aulão de sábado ocupa duas linhas: na segunda linha a coluna de sábado não existe
+      var c = tr.cells[col];
+      if (c && !(dia === 6 && i === 1)) c.classList.add("hoje");
+    });
+  }
+
+  // Próxima aula do dia
+  var aulas = {
+    1: [[7, "Fundamentos"], [12, "Todas as faixas"], [17.5, "Kids"], [19, "Fundamentos"], [20.5, "Avançado"]],
+    2: [[7, "Avançado"], [12, "No-Gi"], [17.5, "Kids"], [19, "Feminino"], [20.5, "Competição"]],
+    3: [[7, "Fundamentos"], [12, "Todas as faixas"], [17.5, "Kids"], [19, "Fundamentos"], [20.5, "Avançado"]],
+    4: [[7, "Avançado"], [12, "No-Gi"], [17.5, "Kids"], [19, "Feminino"], [20.5, "Competição"]],
+    5: [[7, "Fundamentos"], [12, "Todas as faixas"], [17.5, "Kids"], [19, "Fundamentos"], [20.5, "Rola livre"]],
+    6: [[9, "Aulão aberto"], [11, "No-Gi"]]
+  };
+  var agora = hoje.getHours() + hoje.getMinutes() / 60, achou = null, quando = "";
+  var nomes = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  for (var k = 0; k < 7 && !achou; k++) {
+    var dd = (dia + k) % 7, lista = aulas[dd] || [];
+    for (var j = 0; j < lista.length; j++) {
+      if (k > 0 || lista[j][0] > agora) { achou = lista[j]; break; }
+    }
+    if (achou) quando = k === 0 ? "Hoje" : k === 1 ? "Amanhã" : nomes[dd];
+  }
+  if (achou) {
+    var h = Math.floor(achou[0]), m = achou[0] % 1 ? "30" : "";
+    document.getElementById("prox").textContent = h + "h" + m;
+    document.getElementById("prox-t").textContent = quando + " · " + achou[1];
+  }
+
+  // Nome do jornal aparece na barra depois que o cabeçalho sai da tela
+  var bar = document.querySelector("header.top"), mast = document.querySelector(".mast");
+  function f() { bar.classList.toggle("scrolled", mast.getBoundingClientRect().bottom < 0); }
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
+</script>
+</body>
+</html>
