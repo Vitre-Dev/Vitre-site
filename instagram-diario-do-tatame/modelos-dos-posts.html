@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>
+@font-face{font-family:Got;src:url(node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Play;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Play;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Osw;font-weight:500;src:url(node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2)}
+@font-face{font-family:Osw;font-weight:600;src:url(node_modules/@fontsource/oswald/files/oswald-latin-600-normal.woff2)}
+@font-face{font-family:Osw;font-weight:700;src:url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Ser;font-weight:400;src:url(node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:Ser;font-weight:400;font-style:italic;src:url(node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2)}
+@font-face{font-family:Ser;font-weight:600;src:url(node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2)}
+:root{--paper:#f2ecdf;--p2:#e8dfcc;--ink:#171512;--muted:#5a544a;--red:#a3201a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;font-family:Ser}
+.post{width:1080px;height:1350px;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;padding:56px 64px;display:flex;flex-direction:column;
+ background-image:radial-gradient(rgba(0,0,0,.04) 1.4px,transparent 1.4px);background-size:5px 5px;margin-bottom:40px}
+.mast{text-align:center;border-bottom:4px double var(--ink);padding-bottom:10px}
+.mast .n{font-family:Got;font-size:86px;line-height:1}
+.ed{display:flex;justify-content:space-between;font-family:Osw;font-weight:500;text-transform:uppercase;letter-spacing:3px;font-size:22px;border-bottom:1.5px solid var(--ink);padding:10px 2px}
+.k{font-family:Osw;font-weight:600;text-transform:uppercase;letter-spacing:4px;font-size:26px;color:var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-family:Osw;font-weight:600;text-transform:uppercase;letter-spacing:4px;font-size:26px;padding:8px 18px}
+h1{font-family:Play;font-weight:900;line-height:1.02;letter-spacing:-1px}
+.foto{position:relative;border:2px solid var(--ink);flex:1;min-height:0;background:linear-gradient(160deg,#cfc5b1,#9c927f 60%,#6f675a);overflow:hidden}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(23,21,18,.5) 1.6px,transparent 2px) 0 0/7px 7px;mix-blend-mode:multiply}
+.foto span{position:absolute;inset:0;display:grid;place-items:center;font-family:Osw;font-weight:600;letter-spacing:6px;font-size:30px;color:rgba(23,21,18,.55);z-index:1;text-transform:uppercase}
+.cred{font-style:italic;font-size:22px;color:var(--muted);margin-top:8px}
+.rod{display:flex;justify-content:space-between;align-items:center;border-top:4px double var(--ink);padding-top:14px;margin-top:auto;font-family:Osw;font-weight:500;text-transform:uppercase;letter-spacing:3px;font-size:22px}
+.rod b{font-family:Got;font-weight:400;font-size:36px;letter-spacing:0;text-transform:none}
+.lf{font-size:34px;font-style:italic;color:var(--muted);line-height:1.35}
+.corpo{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}
+/* pódio */
+.pod{border:3px solid var(--ink)}
+.pod .l{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:1.5px solid var(--ink)}
+.pod .l:last-child{border:0}
+.pod .pos{font-family:Play;font-weight:900;font-size:90px;text-align:center;border-right:1.5px solid var(--ink);padding:30px 0;line-height:1}
+.pod .l:first-child .pos{background:var(--ink);color:var(--paper)}
+.pod .nm{padding:0 30px}
+.pod .nm h3{font-family:Play;font-weight:900;font-size:50px;line-height:1.1}
+.pod .nm p{font-family:Osw;font-weight:500;text-transform:uppercase;letter-spacing:3px;font-size:22px;color:var(--muted)}
+/* agenda */
+.ag .l{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:center;border-bottom:1.5px solid var(--ink);padding:28px 0}
+.ag .d{border:3px solid var(--ink);text-align:center;padding:8px 0}
+.ag .d b{display:block;font-family:Play;font-weight:900;font-size:64px;line-height:1}
+.ag .d span{font-family:Osw;font-weight:600;letter-spacing:4px;font-size:22px;text-transform:uppercase}
+.ag h3{font-family:Play;font-weight:900;font-size:40px;line-height:1.1}
+.ag p{font-family:Osw;font-weight:500;text-transform:uppercase;letter-spacing:3px;font-size:22px;color:var(--muted);margin-top:4px}
+/* dicionário */
+.verb{font-family:Play;font-weight:900;font-size:150px;line-height:1;letter-spacing:-2px}
+.cls{font-style:italic;font-size:30px;color:var(--muted);border-bottom:1.5px solid var(--ink);padding-bottom:18px}
+.def{font-size:38px;line-height:1.45}
+.def::first-letter{float:left;font-family:Play;font-weight:900;font-size:130px;line-height:.8;padding:8px 14px 0 0;color:var(--red)}
+.box{border:3px solid var(--ink);padding:24px 28px;font-size:30px;line-height:1.4;background:var(--p2)}
+.box b{font-family:Osw;font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:24px;color:var(--red);display:block;margin-bottom:4px}
+/* avatar */
+.av{width:1080px;height:1080px;background:var(--paper);display:grid;place-items:center;margin-bottom:40px}
+.av .c{width:1080px;height:1080px;border-radius:50%;background:var(--ink);display:grid;place-items:center;text-align:center;color:var(--paper);box-shadow:inset 0 0 0 34px var(--ink),inset 0 0 0 40px var(--paper)}
+.av .dt{font-family:Play;font-weight:900;font-size:430px;line-height:1;letter-spacing:-12px;margin-left:-12px}
+.av .s{font-family:Osw;font-weight:600;letter-spacing:10px;font-size:44px;text-transform:uppercase;color:var(--paper);border-top:4px solid var(--red);display:inline-block;padding-top:18px;margin-top:4px}
+</style></head><body>
+
+<!-- 1. Notícia -->
+<div class="post" id="p1">
+  <div class="mast"><div class="n">Diário do Tatame</div></div>
+  <div class="ed"><span>Edição nº 001</span><span>Notícias do jiu-jitsu</span><span>6 · dez · 2026</span></div>
+  <div style="margin:34px 0 18px"><span class="tag">Plantão</span></div>
+  <h1 style="font-size:84px;margin-bottom:22px">Faixa-preta de 19 anos vence o absoluto e garante vaga no Mundial</h1>
+  <p class="lf" style="margin-bottom:28px">Foram cinco lutas, quatro finalizações e nenhum ponto sofrido na campanha.</p>
+  <div class="foto"><span>Foto da notícia</span></div>
+  <p class="cred">Foto: crédito do fotógrafo</p>
+  <div class="rod" style="margin-top:18px"><b>Diário do Tatame</b><span>Arraste para ler ›</span></div>
+</div>
+
+<!-- 2. Pódio -->
+<div class="post" id="p2">
+  <div class="mast"><div class="n">Diário do Tatame</div></div>
+  <div class="ed"><span>Resultados</span><span>Faixa preta · Adulto</span><span>Peso pena</span></div>
+  <div class="corpo"><div style="margin:44px 0 10px" class="k">Campeonato Brasiliense 2026</div>
+  <h1 style="font-size:120px;margin-bottom:40px">O pódio</h1>
+  <div class="pod">
+    <div class="l"><div class="pos">1º</div><div class="nm"><h3>Lucas Andrade</h3><p>Equipe Exemplo · finalização</p></div></div>
+    <div class="l"><div class="pos">2º</div><div class="nm"><h3>Mateus Rocha</h3><p>Equipe Modelo</p></div></div>
+    <div class="l"><div class="pos">3º</div><div class="nm"><h3>Pedro Lins</h3><p>Equipe Teste</p></div></div>
+    <div class="l"><div class="pos">3º</div><div class="nm"><h3>Caio Freitas</h3><p>Equipe Amostra</p></div></div>
+  </div>
+  </div>
+  <div class="rod"><b>Diário do Tatame</b><span>Parabéns aos atletas</span></div>
+</div>
+
+<!-- 3. Agenda -->
+<div class="post" id="p3">
+  <div class="mast"><div class="n">Diário do Tatame</div></div>
+  <div class="ed"><span>Agenda</span><span>Próximos campeonatos</span><span>Dezembro</span></div>
+  <div class="corpo"><div style="margin:44px 0 10px" class="k">Salve no seu calendário</div>
+  <h1 style="font-size:104px;margin-bottom:20px">Agenda do mês</h1>
+  <div class="ag">
+    <div class="l"><div class="d"><b>13</b><span>Dez</span></div><div><h3>Open de Brasília</h3><p>Brasília · DF · Kimono e no-gi</p></div></div>
+    <div class="l"><div class="d"><b>14</b><span>Dez</span></div><div><h3>Copa Centro-Oeste Kids</h3><p>Goiânia · GO · 4 a 15 anos</p></div></div>
+    <div class="l"><div class="d"><b>20</b><span>Dez</span></div><div><h3>Desafio de Verão No-Gi</h3><p>Rio de Janeiro · RJ · Absoluto</p></div></div>
+    <div class="l" style="border:0"><div class="d"><b>21</b><span>Dez</span></div><div><h3>Seletiva Estadual</h3><p>São Paulo · SP · Todas as faixas</p></div></div>
+  </div>
+  </div>
+  <div class="rod"><b>Diário do Tatame</b><span>Marque quem vai lutar</span></div>
+</div>
+
+<!-- 4. Dicionário -->
+<div class="post" id="p4">
+  <div class="mast"><div class="n">Diário do Tatame</div></div>
+  <div class="ed"><span>Dicionário do Tatame</span><span>Verbete nº 01</span><span>Técnica</span></div>
+  <div class="corpo"><div style="margin:60px 0 6px" class="k">Você sabe o que é?</div>
+  <div class="verb">Berimbolo</div>
+  <p class="cls" style="margin:10px 0 36px">substantivo masculino · da guarda de la Riva</p>
+  <p class="def">Rolamento invertido feito a partir da guarda para chegar às costas do adversário. Popular nas competições de kimono, é uma das técnicas que mais mudaram o jogo moderno.</p>
+  <div class="box" style="margin-top:44px"><b>Na prática</b>Comece pelo de la Riva e pelo rolamento de ombro. O berimbolo vem depois que os dois estão no reflexo.</div>
+  </div>
+  <div class="rod"><b>Diário do Tatame</b><span>Salve para revisar</span></div>
+</div>
+
+<!-- Foto de perfil -->
+<div class="av" id="av"><div class="c"><div><div class="dt">DT</div><div class="s">Diário do Tatame</div></div></div></div>
+</body></html>
