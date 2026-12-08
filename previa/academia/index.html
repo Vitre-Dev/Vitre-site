@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sua Academia | App do aluno e painel</title>
+<meta name="theme-color" content="#0F1620">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0F1620;--s1:#162130;--s2:#1C2939;--ln:#253247;--ln2:#2F3E56;
+ --tx:#E6ECF4;--mu:#8B98AD;--mu2:#5D6A80;
+ --sig:#4C9BFF;--ok:#38D69B;--al:#FF6E5E;--warn:#F5B84B;
+ --b-branca:#ECEFF3;--b-cinza:#9AA3AF;--b-amarela:#F2C230;--b-azul:#2F63E0;--b-roxa:#7B3FD0;--b-marrom:#7A4B26;--b-preta:#050608;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:'Geist',system-ui,sans-serif;font-size:15px;line-height:1.45;color:var(--tx);background:var(--bg);font-feature-settings:"tnum" 1,"ss01" 1;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px;border-radius:6px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 18px 48px;background:radial-gradient(90% 40% at 50% -10%,#1B2B44 0,transparent 70%)}
+.hide{display:none!important}
+
+/* topo */
+.top{display:flex;align-items:center;gap:12px;padding:18px 0 14px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--s2);border:1px solid var(--ln2);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+.top .n{flex:1}.top .n b{display:block;font-size:15px;font-weight:600}.top .n small{color:var(--mu);font-size:12.5px}
+.live{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(56,214,155,.15)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-bottom:22px}
+.seg button{padding:9px 0;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--mu);display:flex;gap:8px;align-items:center;justify-content:center}
+.seg button.on{background:var(--s2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}
+
+/* tipografia de seção */
+h2{font-size:13.5px;font-weight:500;color:var(--mu);margin:30px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
+
+/* ===== faixa: elemento principal ===== */
+.hero{padding:4px 0 0}
+.hero .who{display:flex;justify-content:space-between;align-items:flex-end}
+.hero h1{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.hero .who small{display:block;color:var(--mu);font-size:13.5px;margin-top:6px}
+.belt{position:relative;height:46px;margin-top:20px;border-radius:5px;background:var(--b-azul);overflow:hidden;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -6px 0 rgba(0,0,0,.18),0 12px 30px -12px rgba(47,99,224,.6)}
+.belt:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+.belt .tip{position:absolute;right:22px;top:0;bottom:0;width:96px;background:var(--b-preta);display:flex;align-items:center;justify-content:space-evenly;padding:0 8px}
+.belt .tip i{width:7px;height:30px;border-radius:1px;background:#fff;opacity:.13;transition:opacity .5s}
+.belt .tip i.on{opacity:1}
+.gauge{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin-top:14px;height:18px}
+.gauge i{border-radius:1px;background:var(--ln)}
+.gauge i.f{background:var(--b-azul)}
+.gauge i.n{background:var(--sig);animation:pulse 1.2s ease-out}
+@keyframes pulse{from{transform:scaleY(1.8);background:#9cc6ff}}
+.gmeta{display:flex;justify-content:space-between;margin-top:10px;font-size:13.5px;color:var(--mu)}
+.gmeta b{color:var(--tx);font-weight:600}
+
+/* próxima aula */
+.next{margin-top:28px;border:1px solid var(--ln);border-radius:16px;background:var(--s1);overflow:hidden}
+.next .h{display:flex;gap:14px;padding:16px}
+.next .t{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.next .t small{display:block;font-size:12px;color:var(--mu);font-weight:400;letter-spacing:0;margin-top:6px}
+.next .d{flex:1;border-left:1px solid var(--ln);padding-left:14px}
+.next .d b{font-weight:600;display:block}.next .d small{color:var(--mu);font-size:13px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;font-weight:600;font-size:15px;background:var(--sig);color:#06101F;transition:background .2s}
+.cta.done{background:rgba(56,214,155,.12);color:var(--ok)}
+.plan{list-style:none;padding:4px 16px 8px;border-top:1px solid var(--ln)}
+.plan li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+.plan li:last-child{border:0}
+.plan li span{color:var(--mu);font-size:13px}
+.plan li small{display:block;color:var(--mu);font-size:12.5px;margin-top:1px}
+
+/* listas */
+.list{border-top:1px solid var(--ln)}
+.r{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.r .m{flex:1;min-width:0}.r .m b{font-weight:500;display:block}.r .m small{color:var(--mu);font-size:12.5px}
+.r .k{color:var(--mu);font-size:13px;min-width:56px}
+.btn{padding:8px 13px;border-radius:9px;font-size:13px;font-weight:600;border:1px solid var(--ln2);background:var(--s2)}
+.btn.p{background:var(--sig);border-color:var(--sig);color:#06101F}
+.btn[disabled]{color:var(--mu2);cursor:default}
+.tag{font-size:12.5px;font-weight:500;color:var(--mu);white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.al{color:var(--al)}.tag.w{color:var(--warn)}
+.chip{width:30px;height:30px;border-radius:50%;background:var(--s2);border:1px solid var(--ln2);display:grid;place-items:center;font-size:12px;font-weight:600;position:relative;flex:none}
+.chip em{position:absolute;left:4px;right:4px;bottom:-3px;height:4px;border-radius:1px}
+
+/* mensalidade */
+.bill{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--s1)}
+.bill .m{flex:1}.bill b{font-size:22px;font-weight:600;letter-spacing:-.02em;display:block}
+.bill small{color:var(--mu);font-size:13px}
+
+/* ===== painel ===== */
+.kpi{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:16px;background:var(--s1);overflow:hidden}
+.kpi div{padding:14px 16px}
+.kpi div:nth-child(odd){border-right:1px solid var(--ln)}.kpi div:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+.kpi small{color:var(--mu);font-size:12.5px;display:block}
+.kpi b{font-size:24px;font-weight:600;letter-spacing:-.03em;display:block;margin:4px 0 2px}
+.kpi span{font-size:12.5px;color:var(--mu)}
+.kpi .up{color:var(--ok)}.kpi .dn{color:var(--al)}
+.spark{display:block;width:100%;height:26px;margin-top:6px}
+.debt{margin-top:14px;padding:16px;border-radius:16px;border:1px solid rgba(255,110,94,.35);background:linear-gradient(180deg,rgba(255,110,94,.08),rgba(255,110,94,.02))}
+.debt p{font-size:14px;color:#F3C9C3}.debt b{color:var(--tx);font-weight:600}
+.debt .cta{margin-top:14px;border-radius:11px;background:var(--tx);color:var(--bg)}
+.debt.okd{border-color:rgba(56,214,155,.35);background:rgba(56,214,155,.06)}.debt.okd p{color:#BDEBD7}
+.mat{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-top:10px}
+.mat i{aspect-ratio:1;border-radius:2px;background:var(--ln)}
+.mat i.f{background:#4E6A93}.mat i.me{background:var(--sig)}
+.mat.full i.f{background:var(--al);opacity:.85}
+.cls{padding:14px 0;border-bottom:1px solid var(--ln)}
+.cls .h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.cls .h b{font-weight:500}.cls .h small{color:var(--mu);font-size:12.5px;display:block}
+.feed .r{padding:11px 0}
+.feed .r.nw{animation:nw 1.8s ease-out}
+@keyframes nw{from{background:rgba(76,155,255,.12)}}
+
+/* painel deslizante */
+.sh{position:fixed;inset:0;background:rgba(4,8,14,.72);backdrop-filter:blur(4px);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--s1);border:1px solid var(--ln2);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet h3{font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheet h3 button{width:32px;height:32px;border-radius:9px;background:var(--s2);display:grid;place-items:center;color:var(--mu)}
+.sheet p{color:var(--mu);font-size:14px}
+.scan{position:relative;width:220px;height:220px;margin:20px auto 6px;border-radius:18px;background:radial-gradient(circle at 50% 50%,#22344d,#0b121b);overflow:hidden}
+.scan:before,.scan:after{content:'';position:absolute;inset:16px;border:2px solid var(--sig);border-radius:12px;
+ -webkit-mask:linear-gradient(#000 0 0) top left/34px 34px no-repeat,linear-gradient(#000 0 0) top right/34px 34px no-repeat,linear-gradient(#000 0 0) bottom left/34px 34px no-repeat,linear-gradient(#000 0 0) bottom right/34px 34px no-repeat}
+.scan .code{position:absolute;inset:58px;border-radius:6px;background:repeating-conic-gradient(#d9e2ee 0 25%,transparent 0 50%) 0 0/14px 14px;opacity:.28}
+.scan .line{position:absolute;left:22px;right:22px;height:2px;background:var(--sig);box-shadow:0 0 14px 2px rgba(76,155,255,.7);top:22px;animation:sc 1.3s ease-in-out infinite alternate}
+@keyframes sc{to{top:196px}}
+.scan.ok .line{display:none}.scan.ok .code{opacity:0}
+.scan .chk{position:absolute;inset:0;display:none;place-items:center}.scan.ok .chk{display:grid}
+.scan .chk svg{width:64px;height:64px;stroke:var(--ok);stroke-width:2.2}
+.pix{margin-top:14px;padding:14px;border:1px dashed var(--ln2);border-radius:12px;font-size:13px;color:var(--mu)}
+.pix b{color:var(--tx);font-weight:600;display:block;margin-bottom:4px}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(56,214,155,.08);color:#BDEBD7;font-size:13.5px}
+.wa{margin-top:14px;background:#0B141A;border:1px solid #1f2c34;border-radius:16px;padding:12px}
+.wa .hd{display:flex;gap:10px;align-items:center;padding:2px 4px 10px;border-bottom:1px solid #1f2c34;font-size:14px}
+.wa .hd small{display:block;color:#8696a0;font-size:12px}
+.msg{background:#005C4B;border-radius:10px 2px 10px 10px;padding:9px 11px;margin:10px 0 2px auto;max-width:90%;font-size:14px;white-space:pre-wrap}
+.msg.in{background:#202C33;border-radius:2px 10px 10px 10px;margin-left:0}
+.foot{margin-top:40px;color:var(--mu2);font-size:12.5px;text-align:center}
+.foot a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="app">
+
+<header class="top">
+ <div class="mark" id="lg">SA</div>
+ <div class="n"><b id="nm">Sua Academia</b><small>Jiu-jitsu, muay thai, boxe e kids</small></div>
+ <div class="live"><i></i>tatame aberto</div>
+</header>
+
+<nav class="seg" role="tablist">
+ <button class="on" data-t="aluno" role="tab"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>App do aluno</button>
+ <button data-t="painel" role="tab"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16v-3"/></svg>Painel da academia</button>
+</nav>
+
+<!-- ========== ALUNO ========== -->
+<main id="aluno">
+ <section class="hero">
+  <div class="who"><div><h1>Lucas Andrade</h1><small>Faixa azul, 2 graus. Treina 3 vezes por semana.</small></div></div>
+  <div class="belt" aria-label="Faixa azul com 2 graus"><div class="tip"><i class="on"></i><i class="on"></i><i id="g3"></i><i></i></div></div>
+  <div class="gauge" id="gauge" aria-hidden="true"></div>
+  <div class="gmeta"><span><b id="gN">38</b> de 50 aulas até o 3º grau</span><span id="gEta">previsão: fevereiro</span></div>
+ </section>
+
+ <section class="next">
+  <div class="h">
+   <div class="t">19:00<small>hoje</small></div>
+   <div class="d"><b>Jiu-jitsu adulto</b><small>Prof. Rafael Costa, tatame 1. Seu lugar está reservado.</small></div>
+  </div>
+  <button class="cta" id="ckBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Marcar presença</button>
+  <ul class="plan">
+   <li><span>19:00</span><div>Aquecimento<small>Fuga de quadril, rolamento e ponte</small></div></li>
+   <li><span>19:10</span><div>Raspagem de gancho<small>Saindo da guarda borboleta, com finalização no armlock</small></div></li>
+   <li><span>19:35</span><div>Drill em dupla<small>Raspa e passa, troca a cada 2 minutos</small></div></li>
+   <li><span>19:50</span><div>Rola<small>5 rounds de 4 minutos</small></div></li>
+  </ul>
+ </section>
+
+ <h2>Grade da semana <span>toque pra reservar</span></h2>
+ <div class="list" id="aulas"></div>
+
+ <h2>Mensalidade</h2>
+ <div class="bill"><div class="m"><b>R$ 189,90</b><small id="payTx">Plano 3x por semana. Vence em 10/12.</small></div><button class="btn p" id="payBtn">Pagar com Pix</button></div>
+
+ <h2>Loja da academia <span>retirada na recepção</span></h2>
+ <div class="list" id="shop"></div>
+</main>
+
+<!-- ========== PAINEL ========== -->
+<main id="painel" class="hide">
+ <div class="kpi">
+  <div><small>Recebido em dezembro</small><b id="kRec">R$ 27.920</b><svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline id="spk" fill="none" stroke="#4C9BFF" stroke-width="1.6" points="0,22 12,21 24,19 36,19 48,16 60,14 72,13 84,10 96,9 108,7 120,6"/></svg></div>
+  <div><small>Alunos ativos</small><b>184</b><span class="up">+11 este mês</span></div>
+  <div><small>Presenças hoje</small><b id="kCk">57</b><span>em 5 aulas</span></div>
+  <div><small>Mensalidades em atraso</small><b id="kAtr">7</b><span class="dn" id="kAtrS">R$ 1.329,30</span></div>
+ </div>
+
+ <div class="debt" id="debt">
+  <p><b>7 alunos estão com a mensalidade atrasada.</b> Cada um recebe no WhatsApp uma mensagem com o próprio Pix. No kids, a mensagem vai para o responsável.</p>
+  <button class="cta" id="cobrarBtn"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>Cobrar no WhatsApp</button>
+ </div>
+
+ <h2>Tatame hoje <span>cada quadrado é um lugar</span></h2>
+ <div id="aulasP"></div>
+
+ <h2>Agora na academia</h2>
+ <div class="list feed" id="feed"></div>
+
+ <h2>Prontos para graduar <span>completaram as aulas</span></h2>
+ <div class="list" id="grad"></div>
+
+ <h2>Sumiram do tatame <span>10 dias ou mais</span></h2>
+ <div class="list" id="risco"></div>
+</main>
+
+<p class="foot">Prévia feita pela <a href="https://vitre-midia.vitre.workers.dev/contato">Vitre</a>, estúdio de sites, apps, sistemas, automações e integrações de Brasília.</p>
+</div>
+
+<div class="sh hide" id="sh"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var R=function(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+,)/g,'.')};
+var X='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var CHK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var BELT={branca:'--b-branca',cinza:'--b-cinza',amarela:'--b-amarela',azul:'--b-azul',roxa:'--b-roxa',marrom:'--b-marrom',preta:'--b-preta'};
+var st={ck:false,pago:false,rec:27920,atr:7,atrV:1329.30,ckN:57,aulas:38};
+
+function gauge(nw){var h='';for(var i=0;i<50;i++)h+='<i class="'+(i<st.aulas?(nw&&i===st.aulas-1?'n':'f'):'')+'"></i>';$('gauge').innerHTML=h;$('gN').textContent=st.aulas}
+
+var A=[{n:'Jiu-jitsu adulto',d:'Hoje',h:'19:00',v:6,t:30},{n:'Muay thai',d:'Hoje',h:'20:00',v:0,t:24},{n:'No-gi',d:'Amanhã',h:'20:00',v:9,t:25},{n:'Boxe',d:'Quinta',h:'07:00',v:7,t:16},{n:'Open mat',d:'Sábado',h:'10:00',v:20,t:40}];
+var res={0:1};
+function aulas(){$('aulas').innerHTML=A.map(function(a,i){var r=res[i],v=a.v-(r?1:0);
+ return '<div class="r"><span class="k">'+a.d+'<br>'+a.h+'</span><div class="m"><b>'+a.n+'</b><small>'+(v>0?v+' lugares livres':'Tatame lotado')+'</small></div>'+
+ (r?'<button class="btn" onclick="reserva('+i+')" style="color:var(--ok)">Reservado</button>':a.v>0?'<button class="btn" onclick="reserva('+i+')">Reservar</button>':'<button class="btn" onclick="espera(this)">Lista de espera</button>')+'</div>'}).join('');tatame()}
+function reserva(i){if(i===0&&st.ck)return;if(res[i])delete res[i];else res[i]=1;aulas()}
+function espera(b){b.textContent='Na lista, 2º';b.disabled=true}
+
+$('ckBtn').onclick=function(){if(st.ck)return;
+ abre('<h3>Marcar presença<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Aponte a câmera para o código na parede do tatame 1.</p><div class="scan" id="scan"><div class="code"></div><div class="line"></div><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><p style="text-align:center" id="scTx">Procurando o código…</p>');
+ setTimeout(presenca,1700)};
+function presenca(){if(st.ck)return;st.ck=true;st.ckN++;st.aulas++;
+ var s=$('scan');if(s){s.classList.add('ok');$('scTx').innerHTML='<b style="color:var(--tx)">Presença confirmada às 18:56.</b><br>Mais uma aula contando para o 3º grau.'}
+ var b=$('ckBtn');b.className='cta done';b.innerHTML=CHK+'Presença confirmada às 18:56';
+ gauge(true);$('gEta').textContent='faltam '+(50-st.aulas)+' aulas';
+ FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Entrou no jiu-jitsu das 19:00',k:'18:56',nw:1});painel()}
+
+$('payBtn').onclick=function(){if(st.pago)return;
+ abre('<h3>Pagar mensalidade<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Plano 3x por semana, dezembro.</p><div class="pix"><b>Pix de R$ 189,90</b>Código copia e cola gerado com a chave da academia, no valor exato da mensalidade.</div><button class="cta" style="margin-top:14px;border-radius:12px" onclick="pagar()">Copiar código e pagar</button>')};
+function pagar(){st.pago=true;st.rec+=189.9;
+ $('payBtn').outerHTML='<span class="tag ok">Pago</span>';$('payTx').textContent='Pago hoje. Recibo enviado no WhatsApp.';
+ FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Pagou a mensalidade com Pix',k:'+ 189,90',ok:1,nw:1});painel();
+ $('sheet').innerHTML='<h3>Pagamento confirmado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>O Pix caiu na conta da academia e o recibo foi para o seu WhatsApp.</p><div class="note">No painel da academia, a mensalidade já aparece como paga.</div>'}
+
+var S=[{n:'Kimono trançado A2',p:429.9,q:4},{n:'Rashguard da equipe',p:149.9,q:11},{n:'Luva de muay thai 14 oz',p:259.9,q:2},{n:'Protetor bucal',p:39.9,q:23}];
+var sep={};
+function shop(){$('shop').innerHTML=S.map(function(s,i){return '<div class="r"><div class="m"><b>'+s.n+'</b><small>'+R(s.p)+(s.q<=2?', últimas '+s.q:'')+'</small></div>'+(sep[i]?'<span class="tag ok">Separado</span>':'<button class="btn" onclick="separa('+i+')">Separar</button>')+'</div>'}).join('')}
+function separa(i){sep[i]=1;var s=S[i];s.q--;shop();st.rec+=s.p;FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Separou: '+s.n,k:'+ '+R(s.p).slice(3),ok:1,nw:1});painel()}
+
+var FEED=[{n:'Ana Paula Ribeiro',b:'roxa',p:'Entrou no jiu-jitsu das 19:00',k:'18:52'},{n:'Diego Martins',b:'branca',p:'Entrou no jiu-jitsu das 19:00',k:'18:50'},{n:'Theo, 9 anos',b:'cinza',p:'Saiu do kids. Responsável avisado.',k:'18:30'},{n:'Carla Souza',b:'marrom',p:'Pagou a mensalidade com Pix',k:'+ 189,90',ok:1}];
+var G=[{n:'Diego Martins',b:'branca',d:'Branca, 4º grau',a:52},{n:'Ana Paula Ribeiro',b:'roxa',d:'Roxa, 1º grau',a:61},{n:'Theo, 9 anos',b:'cinza',d:'Faixa amarela',a:48,kid:1}];
+var RS=[{n:'Bruno Lima',b:'branca',d:'15 dias sem treinar. Muay thai.'},{n:'Juliana Freitas',b:'azul',d:'12 dias sem treinar. Jiu-jitsu.'},{n:'Marcos Vieira',b:'branca',d:'11 dias sem treinar. Boxe.'}];
+function chip(n,b){return '<span class="chip">'+n[0]+'<em style="background:var('+BELT[b]+')"></em></span>'}
+function tatame(){if(!$('aulasP'))return;
+ var T=[{n:'Jiu-jitsu kids',d:'17:00 com Prof. Camila',o:20,t:20},{n:'Jiu-jitsu adulto',d:'19:00 com Prof. Rafael',o:A[0].t-A[0].v+(res[0]?1:0),t:30,me:res[0]},{n:'Muay thai',d:'20:00 com Prof. Jonas',o:24,t:24}];
+ $('aulasP').innerHTML=T.map(function(a){var f=a.o>=a.t,g='';for(var i=0;i<a.t;i++)g+='<i class="'+(i<a.o?(a.me&&i===a.o-1?'me':'f'):'')+'"></i>';
+  return '<div class="cls"><div class="h"><div><b>'+a.n+'</b><small>'+a.d+'</small></div><span class="tag '+(f?'al':'')+'">'+a.o+' de '+a.t+(f?', lotado':'')+'</span></div><div class="mat'+(f?' full':'')+'">'+g+'</div></div>'}).join('')}
+function painel(){
+ $('kCk').textContent=st.ckN;$('kRec').textContent=R(st.rec).replace(/,\d\d$/,'');
+ $('kAtr').textContent=st.atr;$('kAtrS').textContent=st.atr?R(st.atrV):'nenhuma';
+ $('feed').innerHTML=FEED.slice(0,6).map(function(f){return '<div class="r'+(f.nw?' nw':'')+'">'+chip(f.n,f.b)+'<div class="m"><b>'+f.n+'</b><small>'+f.p+'</small></div><span class="tag'+(f.ok?' ok':'')+'">'+f.k+'</span></div>'}).join('');
+ FEED.forEach(function(f){delete f.nw});
+ $('grad').innerHTML=G.map(function(g,i){return '<div class="r">'+chip(g.n,g.b)+'<div class="m"><b>'+g.n+'</b><small>Próximo: '+g.d.toLowerCase()+'. '+g.a+' aulas.</small></div>'+(g.ok?'<span class="tag ok">Graduado</span>':'<button class="btn" onclick="gradua('+i+')">Graduar</button>')+'</div>'}).join('');
+ $('risco').innerHTML=RS.map(function(r,i){return '<div class="r">'+chip(r.n,r.b)+'<div class="m"><b>'+r.n+'</b><small>'+r.d+'</small></div>'+(r.m?'<span class="tag ok">Mensagem enviada</span>':'<button class="btn" onclick="chama('+i+')">Chamar</button>')+'</div>'}).join('');
+ tatame()}
+function wa(msgs){return '<div class="wa"><div class="hd"><span class="chip">'+$('lg').textContent+'</span><div><b>'+$('nm').textContent+'</b><small>WhatsApp Business</small></div></div>'+msgs+'</div>'}
+function gradua(i){var g=G[i];g.ok=1;painel();var nome=g.n.split(/[ ,]/)[0];
+ abre('<h3>Graduação registrada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+(g.kid?'O Theo e o responsável recebem':g.n.split(' ')[0]+' recebe')+' a mensagem e o certificado no app.</p>'+wa('<div class="msg">Oss, '+nome+'! Parabéns, agora é '+g.d.toLowerCase()+'. O certificado já está no app.</div><div class="msg in">Oss! Valeu demais, professor</div>'))}
+function chama(i){var r=RS[i];r.m=1;painel();
+ abre('<h3>Mensagem enviada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Sai do WhatsApp da academia com o nome do aluno.</p>'+wa('<div class="msg">Oss, '+r.n.split(' ')[0]+'! Sentimos sua falta no tatame. Tá tudo bem? Quinta tem aula às 7h, quer que eu reserve seu lugar?</div><div class="msg in">Machuquei o joelho, mas já tô melhor. Reserva sim</div>'))}
+$('cobrarBtn').onclick=function(){var q=st.atr;st.rec+=189.9*3;st.atr=4;st.atrV=1329.30-189.9*3;
+ $('spk').setAttribute('points','0,22 12,21 24,19 36,19 48,16 60,14 72,13 84,10 96,9 108,7 120,3');painel();
+ var d=$('debt');d.className='debt okd';d.innerHTML='<p><b>Cobrança enviada para '+q+' alunos.</b> 3 já pagaram com Pix. Os outros recebem um lembrete amanhã às 9h.</p>';
+ abre('<h3>Cobrança enviada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Cada aluno recebe a própria cobrança. Ninguém precisou digitar nada.</p>'+wa('<div class="msg">Oi, Fernanda! A mensalidade de dezembro do Theo (jiu-jitsu kids, R$ 169,90) venceu dia 5. Segue o Pix copia e cola.\n\nQualquer dúvida, é só responder aqui.</div><div class="msg in">Nossa, esqueci! Pago agora</div>')+'<div class="note">Quando o Pix cai, o painel dá baixa sozinho e manda o recibo.</div>')};
+
+function abre(h){$('sheet').innerHTML=h;$('sh').classList.remove('hide')}
+function fecha(){$('sh').classList.add('hide')}
+$('sh').onclick=function(e){if(e.target.id==='sh')fecha()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha()});
+[].forEach.call(document.querySelectorAll('.seg button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.seg button'),function(x){x.className=x===b?'on':''});$('aluno').classList.toggle('hide',b.dataset.t!=='aluno');$('painel').classList.toggle('hide',b.dataset.t!=='painel');window.scrollTo(0,0)}});
+gauge();aulas();shop();painel();
+</script>
+</body></html>
