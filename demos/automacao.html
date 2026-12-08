@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automação no WhatsApp | Demonstração Vitre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#05070d;color:#e8f1ff;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.demo{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05070d;text-align:center;font-size:.8rem;font-weight:600;padding:7px 12px}
+.demo a{text-decoration:underline;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 20px;display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+h1{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15;margin-bottom:10px}
+h1 span{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#8b9bb8;margin-bottom:24px}
+.trig{display:grid;gap:12px}
+.t{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(148,197,255,.16);border-radius:16px;padding:16px;color:inherit;transition:.25s}
+.t:hover{border-color:#22d3ee;box-shadow:0 0 24px -8px rgba(34,211,238,.5)}
+.t.run{border-color:#a855f7;background:rgba(168,85,247,.1)}
+.t i{font-style:normal;font-size:1.5rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(168,85,247,.18));flex:none}
+.t b{display:block}.t small{color:#8b9bb8}
+.t .go{margin-left:auto;font-size:.78rem;font-weight:700;color:#22d3ee;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{border:1px solid rgba(148,197,255,.16);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.5rem;background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{color:#8b9bb8;font-size:.78rem}
+.cta{display:inline-block;margin-top:22px;background:#25d366;color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.chat{border-radius:24px;overflow:hidden;background:#efeae2;color:#111b21;box-shadow:0 30px 70px -25px rgba(34,211,238,.4);display:flex;flex-direction:column;height:640px;position:sticky;top:20px}
+.ch-top{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ch-top i{width:40px;height:40px;border-radius:50%;background:#fff;color:#075e54;display:grid;place-items:center;font-style:normal;font-weight:800}
+.ch-top small{display:block;opacity:.8;font-size:.75rem}
+.msgs{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:14px 14px}
+.m{max-width:85%;padding:8px 10px 6px;border-radius:10px;font-size:.9rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.m.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.m time{display:block;text-align:right;font-size:.68rem;color:#667781;margin-top:2px}
+.m .pix{display:block;margin-top:6px;background:#fff;border:1px solid #c8e6c9;border-radius:8px;padding:6px 8px;font-size:.8rem;color:#075e54;font-weight:600}
+.sys{align-self:center;background:#fff8c5;color:#54656f;font-size:.75rem;padding:5px 10px;border-radius:8px;text-align:center;max-width:90%}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9aa6ac;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.ch-bot{background:#f0f2f5;padding:10px 12px;color:#667781;font-size:.82rem;text-align:center}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.chat{position:static;height:520px}}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração interativa com dados fictícios · Clique numa automação e veja acontecer · Feito pela <a href="../index.html">Vitre</a></div>
+<div class="wrap">
+  <div>
+    <h1>Mensagens que se <span>enviam sozinhas</span>.</h1>
+    <p class="lead">Confirmação, lembrete, cobrança e pós-venda acontecem no automático, no WhatsApp do seu cliente. Clique numa automação e veja.</p>
+    <div class="trig" id="trig">
+      <button class="t" data-k="novo"><i>📅</i><span><b>Novo agendamento</b><small>Cliente marcou pelo site ou app</small></span><span class="go">Simular ▶</span></button>
+      <button class="t" data-k="lembrete"><i>⏰</i><span><b>Lembrete 1 dia antes</b><small>Reduz as faltas na agenda</small></span><span class="go">Simular ▶</span></button>
+      <button class="t" data-k="cobranca"><i>💳</i><span><b>Cobrança vencida</b><small>Pix enviado e baixa automática</small></span><span class="go">Simular ▶</span></button>
+      <button class="t" data-k="pos"><i>⭐</i><span><b>Pós-atendimento</b><small>Pede avaliação no Google</small></span><span class="go">Simular ▶</span></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sMsg">0</b><small>mensagens enviadas</small></div>
+      <div class="stat"><b id="sMin">0 min</b><small>do seu tempo poupados</small></div>
+      <div class="stat"><b id="sRec">R$ 0</b><small>recebidos no Pix</small></div>
+    </div>
+    <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Quero automatizar meu negócio</a>
+  </div>
+
+  <div class="chat">
+    <div class="ch-top"><i>SF</i><div><b>Studio Forma</b><small>conta comercial · respostas automáticas</small></div></div>
+    <div class="msgs" id="msgs"><div class="sys" id="hint">Escolha uma automação para começar 👈</div></div>
+    <div class="ch-bot">Tudo isso sem ninguém digitar nada ✨</div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP = "5561998432799";
+document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi a demonstração de automação no WhatsApp no site da Vitre e quero automatizar o meu negócio.");
+const msgs = document.getElementById("msgs");
+const S = { msg: 0, min: 0, rec: 0 };
+const FLOWS = {
+  novo: { sys: "Cliente Mariana agendou pelo app", min: 3, steps: [
+    ["out", "Oi, Mariana! 😊 Seu horário de <b>Pilates</b> está confirmado para <b>quinta, às 18h</b>."],
+    ["out", "Endereço: Rua Exemplo, 123. Qualquer coisa, é só responder aqui."],
+    ["in", "Perfeito, obrigada!"] ] },
+  lembrete: { sys: "Faltam 24h para o horário de Pedro", min: 2, steps: [
+    ["out", "Oi, Pedro! Passando para lembrar do seu <b>Treino funcional amanhã às 9h30</b> 💪"],
+    ["out", "Responda <b>1</b> para confirmar ou <b>2</b> para remarcar."],
+    ["in", "1"],
+    ["out", "Confirmado! Até amanhã 👋"] ] },
+  cobranca: { sys: "Mensalidade de Camila venceu há 3 dias", min: 5, rec: 180, steps: [
+    ["out", "Oi, Camila! Sua mensalidade de <b>R$ 180,00</b> venceu dia 15. Para facilitar, segue o Pix:<span class='pix'>📋 Pix copia e cola · Studio Forma</span>"],
+    ["in", "Opa, esqueci! Pago agora"],
+    ["sys", "✅ Pix de R$ 180,00 recebido · baixa automática no sistema"],
+    ["out", "Pagamento recebido! Obrigado, Camila 💜"] ] },
+  pos: { sys: "Atendimento de Lucas finalizado", min: 2, steps: [
+    ["out", "Lucas, obrigado pela visita hoje! 🙌 Como foi a sua experiência de 1 a 5?"],
+    ["in", "5! Adorei"],
+    ["out", "Que bom! ⭐ Se puder, deixa sua avaliação no Google, ajuda muito a gente: <span class='pix'>🔗 g.page/studioforma/review</span>"] ] }
+};
+let busy = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const now = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+function add(html, cls) { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
+function stats() {
+  document.getElementById("sMsg").textContent = S.msg;
+  document.getElementById("sMin").textContent = S.min + " min";
+  document.getElementById("sRec").textContent = "R$ " + S.rec;
+}
+async function run(k, btn) {
+  if (busy) return; busy = true; btn.classList.add("run");
+  const f = FLOWS[k];
+  const hint = document.getElementById("hint"); if (hint) hint.remove();
+  add("⚡ Gatilho: " + f.sys, "sys");
+  for (const [who, txt] of f.steps) {
+    if (who === "sys") { await wait(900); add(txt, "sys"); if (f.rec) { S.rec += f.rec; stats(); } continue; }
+    const t = add("<span></span><span></span><span></span>", "typing");
+    await wait(who === "in" ? 1300 : 900);
+    t.remove();
+    add(txt + "<time>" + now() + (who === "out" ? " ✓✓" : "") + "</time>", "m " + who);
+    if (who === "out") { S.msg++; stats(); }
+  }
+  S.min += f.min; stats();
+  btn.classList.remove("run"); busy = false;
+}
+document.getElementById("trig").addEventListener("click", e => { const b = e.target.closest(".t"); if (b) run(b.dataset.k, b); });
+</script>
+</body>
+</html>

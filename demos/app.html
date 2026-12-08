@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App de agendamento | Demonstração Vitre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#e11d74;--acc2:#fb7185;--ink:#1f1235;--muted:#7a6f8a;--line:#efe7f3;--soft:#fdf2f8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#0b0d17;color:#e8f1ff;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.demo{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05070d;text-align:center;font-size:.8rem;font-weight:600;padding:7px 12px}
+.demo a{text-decoration:underline;color:inherit}
+.stage{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;max-width:1040px;margin:0 auto;padding:40px 20px}
+.info h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin-bottom:14px}
+.info h1 span{background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.info p{color:#8b9bb8;margin-bottom:18px;max-width:460px}
+.info ul{list-style:none;color:#cbd5e1;display:grid;gap:8px;margin-bottom:26px}
+.info li::before{content:"✓  ";color:#22d3ee;font-weight:700}
+.wa{display:inline-block;background:#25d366;color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.phone{width:360px;height:740px;border-radius:46px;background:#111;padding:12px;box-shadow:0 30px 80px -20px rgba(168,85,247,.5),0 0 0 2px #2a2a3a}
+.screen{width:100%;height:100%;border-radius:36px;background:#fff;color:var(--ink);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#111;border-radius:20px;z-index:5}
+.bar{padding:46px 20px 14px;display:flex;align-items:center;gap:12px}
+.back{background:var(--soft);border:0;width:36px;height:36px;border-radius:12px;color:var(--acc);font-size:1.1rem;visibility:hidden}
+.bar h2{font-size:1.05rem}
+.body{flex:1;overflow-y:auto;padding:0 20px 20px}
+.scr{display:none;animation:in .3s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.hello{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:20px;padding:20px;margin-bottom:18px}
+.hello small{opacity:.85}.hello b{display:block;font-size:1.25rem;margin-top:2px}
+.lbl{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 10px}
+.svc{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;color:inherit;transition:.2s}
+.svc:hover,.svc.sel{border-color:var(--acc);background:var(--soft)}
+.svc small{display:block;color:var(--muted);font-size:.8rem}
+.svc b.price{color:var(--acc)}
+.pros{display:flex;gap:10px}
+.pro{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;text-align:center;color:inherit;font-size:.82rem;font-weight:600}
+.pro i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--soft);font-style:normal;font-size:1.3rem}
+.pro.sel{border-color:var(--acc);background:var(--soft)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{min-width:54px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 0;text-align:center;color:inherit}
+.day small{display:block;font-size:.7rem;color:var(--muted)}.day b{font-size:1.05rem}
+.day.sel{background:var(--acc);border-color:var(--acc);color:#fff}.day.sel small{color:#fde4ef}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hr{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font-weight:600;color:inherit}
+.hr.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.hr:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.go{width:100%;border:0;border-radius:16px;padding:15px;background:var(--acc);color:#fff;font-weight:700;margin-top:18px;box-shadow:0 10px 24px -10px var(--acc)}
+.go:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.resume{background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:6px;font-size:.9rem}
+.resume div{display:flex;justify-content:space-between}
+.qr{width:170px;height:170px;margin:16px auto;display:block;border-radius:12px;border:1.5px solid var(--line);padding:8px}
+.copy{width:100%;border:1.5px dashed var(--acc);background:#fff;color:var(--acc);border-radius:14px;padding:11px;font-weight:700}
+.done{text-align:center;padding-top:30px}
+.done .ok{width:84px;height:84px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;font-size:2.4rem;margin:0 auto 16px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3)}to{transform:none}}
+.done p{color:var(--muted);font-size:.92rem;margin:8px 0 18px}
+.wa-msg{background:#e7fbe9;border-radius:14px 14px 14px 4px;padding:12px;text-align:left;font-size:.85rem;color:#14532d}
+.nav{display:flex;border-top:1px solid var(--line);padding:10px 0 18px}
+.nav button{flex:1;background:none;border:0;color:var(--muted);font-size:.72rem;font-weight:600}
+.nav button span{display:block;font-size:1.2rem}
+.nav button.on{color:var(--acc)}
+.mine{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.mine small{color:var(--muted)}
+.tag{float:right;font-size:.72rem;font-weight:700;background:#dcfce7;color:#16a34a;border-radius:999px;padding:3px 9px}
+.toast{position:absolute;left:16px;right:16px;bottom:90px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:14px;font-size:.85rem;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media(max-width:860px){
+  .stage{grid-template-columns:1fr;gap:24px;padding:20px 12px}
+  .info{text-align:center}.info p{margin-inline:auto}.info ul{justify-items:center}
+  .phone{width:100%;max-width:380px;height:720px;margin:0 auto;border-radius:40px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração interativa com dados fictícios · Faça um agendamento de teste · Feito pela <a href="../index.html">Vitre</a></div>
+<div class="stage">
+  <div class="info">
+    <h1>O seu negócio <span>no celular do cliente</span>.</h1>
+    <p>Este é um exemplo de app de agendamento que a Vitre cria com a sua marca. Teste ao lado: escolha um serviço, um horário e pague no Pix.</p>
+    <ul><li>Cliente agenda sozinho, 24h por dia</li><li>Pagamento por Pix antes do horário</li><li>Confirmação e lembrete no WhatsApp</li><li>Android, iOS ou direto no navegador</li></ul>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Quero um app assim</a>
+  </div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="bar"><button class="back" id="back" aria-label="Voltar">←</button><h2 id="title">Espaço Lumi</h2></div>
+    <div class="body">
+      <!-- 1. Serviços -->
+      <div class="scr on" id="s1">
+        <div class="hello"><small>Olá, Carla 👋</small><b>O que vamos agendar hoje?</b></div>
+        <div class="lbl">Serviços</div>
+        <div id="svcs"></div>
+      </div>
+      <!-- 2. Profissional e horário -->
+      <div class="scr" id="s2">
+        <div class="lbl">Profissional</div>
+        <div class="pros" id="pros"></div>
+        <div class="lbl">Dia</div>
+        <div class="days" id="days"></div>
+        <div class="lbl">Horário</div>
+        <div class="hours" id="hours"></div>
+        <button class="go" id="toPay" disabled>Continuar</button>
+      </div>
+      <!-- 3. Pix -->
+      <div class="scr" id="s3">
+        <div class="resume" id="resume"></div>
+        <svg class="qr" id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR Code Pix de exemplo"></svg>
+        <button class="copy" id="copy">Copiar código Pix</button>
+        <button class="go" id="paid">Já paguei</button>
+      </div>
+      <!-- 4. Confirmado -->
+      <div class="scr" id="s4">
+        <div class="done"><div class="ok">✓</div><h2>Horário confirmado!</h2><p id="doneTxt"></p>
+          <div class="wa-msg" id="waMsg"></div>
+          <button class="go" id="again">Ver meus agendamentos</button></div>
+      </div>
+      <!-- 5. Meus agendamentos -->
+      <div class="scr" id="s5"><div class="lbl">Próximos</div><div id="mine"></div></div>
+    </div>
+    <div class="nav"><button class="on" data-go="s1"><span>🏠</span>Início</button><button data-go="s5"><span>📅</span>Agenda</button><button data-go="perfil"><span>👤</span>Perfil</button></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+</div>
+
+<script>
+const WHATSAPP = "5561998432799";
+document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Testei o app de agendamento no site da Vitre e quero um app assim.");
+const $ = id => document.getElementById(id);
+const brl = v => "R$ " + v.toFixed(2).replace(".", ",");
+const SVCS = [["💇‍♀️","Corte e escova",60,90],["💅","Manicure e pedicure",50,70],["✨","Limpeza de pele",75,140],["🌿","Massagem relaxante",60,120]];
+const PROS = [["👩🏽","Bia"],["👩🏻","Lara"],["🧑🏾","Téo"]];
+const HRS = ["09:00","10:00","11:00","13:30","14:30","15:30","16:30","17:30","18:30"];
+const st = { svc: null, pro: null, day: null, hr: null };
+const mine = [];
+const titles = { s1: "Espaço Lumi", s2: "Escolha o horário", s3: "Pagamento Pix", s4: "Tudo certo!", s5: "Meus agendamentos" };
+let hist = ["s1"];
+
+function show(id, push = true) {
+  document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id));
+  $("title").textContent = titles[id];
+  $("back").style.visibility = id === "s1" || id === "s5" || id === "s4" ? "hidden" : "visible";
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.go === (id === "s5" ? "s5" : "s1")));
+  if (push) hist.push(id);
+  document.querySelector(".body").scrollTop = 0;
+}
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("show"), 2400); }
+
+$("svcs").innerHTML = SVCS.map((s, i) => `<button class="svc" data-i="${i}"><span>${s[0]} <b>${s[1]}</b><small>${s[2]} min</small></span><b class="price">${brl(s[3])}</b></button>`).join("");
+$("pros").innerHTML = PROS.map((p, i) => `<button class="pro" data-i="${i}"><i>${p[0]}</i>${p[1]}</button>`).join("");
+const DOW = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
+$("days").innerHTML = days.map((d, i) => `<button class="day" data-i="${i}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");
+
+function renderHours() {
+  $("hours").innerHTML = HRS.map((h, i) => {
+    const busy = st.day !== null && ((i * 7 + st.day * 3 + (st.pro || 0)) % 4 === 0);
+    return `<button class="hr${st.hr === h ? " sel" : ""}" data-h="${h}" ${busy ? "disabled" : ""}>${h}</button>`;
+  }).join("");
+}
+function check() { $("toPay").disabled = !(st.pro !== null && st.day !== null && st.hr); }
+function sel(container, el) { container.querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); el.classList.add("sel"); }
+
+$("svcs").addEventListener("click", e => { const b = e.target.closest(".svc"); if (!b) return; st.svc = +b.dataset.i; sel($("svcs"), b); setTimeout(() => show("s2"), 180); });
+$("pros").addEventListener("click", e => { const b = e.target.closest(".pro"); if (!b) return; st.pro = +b.dataset.i; st.hr = null; sel($("pros"), b); renderHours(); check(); });
+$("days").addEventListener("click", e => { const b = e.target.closest(".day"); if (!b) return; st.day = +b.dataset.i; st.hr = null; sel($("days"), b); renderHours(); check(); });
+$("hours").addEventListener("click", e => { const b = e.target.closest(".hr"); if (!b || b.disabled) return; st.hr = b.dataset.h; sel($("hours"), b); check(); });
+
+function fmtDay() { const d = days[st.day]; return DOW[d.getDay()] + ", " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }); }
+$("toPay").onclick = () => {
+  const s = SVCS[st.svc];
+  $("resume").innerHTML = `<div><span>${s[0]} ${s[1]}</span><b>${brl(s[3])}</b></div><div><span>Com ${PROS[st.pro][1]}</span><span>${fmtDay()} · ${st.hr}</span></div>`;
+  drawQR(); show("s3");
+};
+function drawQR() {
+  let r = "", seed = st.svc * 31 + st.day * 7 + 13;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const finder = (x, y) => { for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (i === 0 || i === 6 || j === 0 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5)) r += `<rect x="${x + i}" y="${y + j}" width="1" height="1"/>`; };
+  for (let x = 0; x < 25; x++) for (let y = 0; y < 25; y++) { const inF = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16); if (!inF && rnd() > .55) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+  finder(0, 0); finder(18, 0); finder(0, 18);
+  $("qr").innerHTML = `<g fill="#1f1235">${r}</g>`;
+}
+$("copy").onclick = () => toast("Código Pix copiado! (exemplo)");
+$("paid").onclick = () => {
+  const s = SVCS[st.svc];
+  mine.unshift(`${s[0]} <b>${s[1]}</b><span class="tag">Pago</span><br><small>${fmtDay()} às ${st.hr} · com ${PROS[st.pro][1]}</small>`);
+  $("doneTxt").textContent = `${s[1]} com ${PROS[st.pro][1]}, ${fmtDay()} às ${st.hr}.`;
+  $("waMsg").innerHTML = `<b>WhatsApp · Espaço Lumi</b><br>Oi, Carla! Seu horário de <b>${s[1]}</b> está confirmado para ${fmtDay()} às ${st.hr}. Te mandamos um lembrete 1 dia antes 💖`;
+  show("s4"); hist = ["s1"];
+};
+$("again").onclick = () => show("s5");
+$("back").onclick = () => { hist.pop(); show(hist[hist.length - 1] || "s1", false); };
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  if (b.dataset.go === "perfil") return toast("Perfil, cupons e histórico: tudo personalizável.");
+  if (b.dataset.go === "s5") { renderMine(); show("s5"); } else { hist = ["s1"]; show("s1", false); }
+});
+function renderMine() { $("mine").innerHTML = mine.length ? mine.map(m => `<div class="mine">${m}</div>`).join("") : `<p style="color:var(--muted);font-size:.9rem">Nenhum agendamento ainda. Que tal marcar o primeiro? 😉</p>`; }
+$("again").addEventListener("click", renderMine);
+renderHours();
+</script>
+</body>
+</html>

@@ -3,279 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vitre Sites | Seu negócio em destaque</title>
-<meta name="description" content="Criamos sites profissionais, rápidos e prontos para celular, com botão de WhatsApp. Seu negócio em destaque na internet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2322d3ee%27/%3E%3Cstop offset=%27.6%27 stop-color=%27%238b5cf6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ec4899%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2750%27 fill=%27url(%23g)%27/%3E%3Cpolygon points=%2730,28 41,28 50,57 59,28 70,28 56,72 44,72%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<title>Vitre | Sites, Apps e Sistemas sob medida</title>
+<meta name="description" content="Estúdio de tecnologia de Brasília: criamos sites, aplicativos e sistemas sob medida para o seu negócio, com prévia antes de pagar e atendimento 100% online.">
+<link rel="icon" type="image/svg+xml" href="img/logo-vitre.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#05070d; --bg-2:#0a0f1c; --ink:#e8f1ff; --muted:#8b9bb8;
-    --cyan:#22d3ee; --violet:#a855f7; --pink:#ec4899;
-    --glass:rgba(255,255,255,.04); --line:rgba(148,197,255,.14);
-    --wa:#25d366; --radius:18px;
-    --grad:linear-gradient(90deg,var(--cyan),var(--violet));
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-
-  /* Fundo: grade + brilhos */
-  .bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(600px 400px at 85% 5%,rgba(168,85,247,.22),transparent 70%),
-      radial-gradient(500px 400px at 5% 35%,rgba(34,211,238,.16),transparent 70%),
-      var(--bg)}
-  .bg-fx::before{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:60px 60px;opacity:.35;
-    mask-image:radial-gradient(ellipse at top,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at top,#000 20%,transparent 75%)}
-
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.6);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:3px;display:flex;align-items:center;gap:10px}
-  .logo-mark{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet) 60%,var(--pink));box-shadow:0 0 18px rgba(34,211,238,.55);position:relative;overflow:hidden;display:grid;place-items:center;flex:none}
-  .logo-mark svg{width:52%;height:52%;position:relative;z-index:1}
-  .ig-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);transition:.25s}
-  .ig-btn:hover{border-color:var(--pink);color:var(--pink);box-shadow:0 0 18px rgba(236,72,153,.35)}
-  .ig-btn svg,.ig-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-  .ig-btn svg .dot,.ig-link svg .dot{fill:currentColor;stroke:none}
-  .nav-actions{display:flex;align-items:center;gap:10px}
-  .ig-link{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
-  .ig-link:hover{color:var(--pink)}
-  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-  .logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);animation:shine 3.5s infinite}
-  @keyframes shine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
-  .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .menu{display:flex;gap:30px;font-weight:500;color:var(--muted)}
-  .menu a{transition:.2s}.menu a:hover{color:var(--cyan)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;transition:.25s;cursor:pointer}
-  .btn-glow{background:var(--grad);color:#05070d;box-shadow:0 0 0 rgba(34,211,238,0)}
-  .btn-glow:hover{box-shadow:0 0 28px rgba(34,211,238,.55);transform:translateY(-2px)}
-  .btn-line{border:1px solid var(--line);background:var(--glass);color:var(--ink)}
-  .btn-line:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.25)}
-
-  /* Hero */
-  .hero{padding:100px 0 80px}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
-  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--glass);color:var(--cyan);font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:22px;letter-spacing:.5px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  h1{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.04;letter-spacing:-1.5px;font-weight:700}
-  .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
-  @keyframes flow{to{background-position:300% 0}}
-  .hero p{font-size:1.15rem;color:var(--muted);margin:22px 0 34px;max-width:520px}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-  .pill{font-size:.85rem;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-  .pill b{color:var(--ink)}
-
-  /* Holograma */
-  .holo{position:relative;perspective:1200px}
-  .holo-card{border:1px solid rgba(34,211,238,.35);background:linear-gradient(160deg,rgba(34,211,238,.08),rgba(168,85,247,.08));border-radius:22px;padding:16px;transform:rotateY(-12deg) rotateX(6deg);box-shadow:0 0 60px -10px rgba(34,211,238,.35),inset 0 0 40px rgba(168,85,247,.08);animation:float 6s ease-in-out infinite}
-  @keyframes float{50%{transform:rotateY(-12deg) rotateX(6deg) translateY(-12px)}}
-  .holo-bar{display:flex;gap:6px;margin-bottom:12px}.holo-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
-  .holo-screen{background:rgba(5,7,13,.7);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
-  .holo-screen::after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(transparent,rgba(34,211,238,.12),transparent);animation:scan 3.2s linear infinite}
-  @keyframes scan{to{top:110%}}
-  .hs-h{height:14px;width:62%;background:var(--grad);border-radius:6px;margin-bottom:12px}
-  .hs-p{height:8px;background:rgba(255,255,255,.1);border-radius:5px;margin-bottom:8px}
-  .hs-btn{height:30px;width:40%;background:var(--wa);border-radius:8px;margin:16px 0;box-shadow:0 0 16px rgba(37,211,102,.5)}
-  .hs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .hs-cards div{height:70px;border-radius:10px;border:1px solid var(--line);background:rgba(168,85,247,.1)}
-  .orb{position:absolute;border-radius:50%;filter:blur(2px)}
-  .orb.o1{width:70px;height:70px;background:radial-gradient(circle at 30% 30%,#fff,var(--cyan) 40%,transparent 70%);top:-20px;right:-10px;opacity:.7}
-  .orb.o2{width:40px;height:40px;background:radial-gradient(circle at 30% 30%,#fff,var(--violet) 40%,transparent 70%);bottom:-10px;left:-14px;opacity:.7}
-
-  /* Seções */
-  section{padding:90px 0}
-  .sec-head{text-align:center;max-width:660px;margin:0 auto 54px}
-  .kicker{font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:4px;color:var(--cyan);margin-bottom:12px;display:block}
-  .sec-head h2{font-size:clamp(1.9rem,3.8vw,2.7rem);letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
-  .sec-head p{color:var(--muted);font-size:1.05rem}
-
-  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.3s;backdrop-filter:blur(8px)}
-  .card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.5);box-shadow:0 0 34px -8px rgba(34,211,238,.35)}
-  .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(168,85,247,.18));border:1px solid var(--line)}
-  .icon svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{font-size:1.15rem;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.97rem}
-
-  /* Portfólio */
-  .port{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .proj{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--glass);transition:.3s;display:block}
-  .proj:hover{border-color:rgba(168,85,247,.6);box-shadow:0 0 40px -10px rgba(168,85,247,.5);transform:translateY(-6px)}
-  .frame{position:relative;height:260px;overflow:hidden;background:#111;border-bottom:1px solid var(--line)}
-  .frame iframe{width:1280px;height:832px;border:0;transform:scale(.3);transform-origin:0 0;pointer-events:none;position:absolute;top:0;left:0}
-  .frame::after{content:"Ver site →";position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,7,13,.6);color:var(--cyan);font-weight:700;opacity:0;transition:.3s}
-  .proj:hover .frame::after{opacity:1}
-  .proj-body{padding:20px 22px}
-  .proj-body h3{font-size:1.1rem}
-  .proj-body p{color:var(--muted);font-size:.92rem}
-  .chip{display:inline-block;font-size:.72rem;color:var(--violet);border:1px solid rgba(168,85,247,.4);padding:2px 9px;border-radius:999px;margin-top:10px}
-  .port-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
-
-  /* Planos */
-  .plan{display:flex;flex-direction:column}
-  .plan.featured{border:1px solid transparent;background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--grad) border-box;box-shadow:0 0 50px -12px rgba(34,211,238,.45)}
-  .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#05070d;font-size:.75rem;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap}
-  .from{font-size:.82rem;color:var(--muted);margin-top:16px}
-  .price{font-family:'Orbitron',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.5px}
-  .price small{font-family:'Space Grotesk';font-size:1rem;font-weight:500;color:var(--muted)}
-  .plan ul{list-style:none;margin:18px 0 26px;flex:1}
-  .plan li{padding:7px 0 7px 28px;position:relative;color:var(--muted);font-size:.96rem}
-  .plan li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:6px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
-  .care{margin-top:28px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(34,211,238,.1),rgba(168,85,247,.12));border-radius:var(--radius);padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  .care h3{font-size:1.3rem;margin-bottom:4px}
-  .care p{color:var(--muted)}
-
-  /* Garantias */
-  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .trust .card{text-align:center}
-  .trust .icon{margin:0 auto 16px}
-
-  /* Etapas */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
-  .steps::before{content:"";position:absolute;top:22px;left:6%;right:6%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent)}
-  .step{position:relative;padding-top:66px}
-  .step .n{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron';font-weight:800;display:grid;place-items:center;box-shadow:0 0 18px rgba(34,211,238,.4)}
-  .step h3{font-size:1.08rem;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:.95rem}
-
-  /* FAQ */
-  .faq{max-width:780px;margin:0 auto}
-  details{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;transition:.2s}
-  details[open]{border-color:rgba(34,211,238,.45)}
-  summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--cyan);font-size:1.4rem;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{color:var(--muted);margin-top:12px}
-
-  /* CTA */
-  .cta-box{text-align:center;border:1px solid var(--line);border-radius:28px;padding:70px 24px;background:radial-gradient(600px 300px at 50% 0,rgba(34,211,238,.18),transparent 70%),radial-gradient(500px 300px at 50% 100%,rgba(168,85,247,.18),transparent 70%)}
-  .cta-box h2{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
-  .cta-box p{color:var(--muted);font-size:1.1rem;margin-bottom:30px}
-
-  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
-  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-
-
-  /* Pare e pense */
-  .think{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .q{position:relative;padding:34px 28px 28px}
-  .q::before{content:"?";position:absolute;top:14px;right:22px;font-family:'Orbitron',sans-serif;font-size:3.4rem;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.35}
-  .q h3{font-size:1.25rem;line-height:1.35;margin-bottom:12px;padding-right:34px}
-  .think-end{text-align:center;margin-top:46px;font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:600;line-height:1.4}
-  .think-end .grad{display:inline-block;margin-top:4px}
-  /* Frase de impacto */
-  .statement{text-align:center;padding:100px 0}
-  .statement p{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:700;letter-spacing:-1px;line-height:1.2;max-width:900px;margin:0 auto}
-  .statement small{display:block;margin-top:18px;color:var(--muted);font-size:1rem;font-weight:400;letter-spacing:0}
-  .slogan{color:var(--muted);font-size:.85rem;margin-top:4px}
-  @media (max-width:900px){.think{grid-template-columns:1fr}.statement{padding:70px 0}}
-
-  /* WhatsApp flutuante */
-  .wa-float{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(37,211,102,.6);z-index:60;animation:ring 2.4s infinite}
-  @keyframes ring{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-  .wa-float svg{width:32px;height:32px;fill:#fff}
-
-  /* Revelar ao rolar */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.on{opacity:1;transform:none}
-
-  @media (max-width:900px){
-    .hero-grid,.grid-3,.port,.trust{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}.steps::before{display:none}
-    .holo{max-width:440px;margin:10px auto 0;width:100%}
-    .menu{display:none}
-    .plan.featured{order:-1}
-    .frame iframe{transform:scale(.36)}
-  }
-  @media (max-width:520px){
-    .steps{grid-template-columns:1fr}
-    .hero{padding:60px 0 50px}
-    section{padding:64px 0}
-    .nav .btn{padding:10px 14px;font-size:.88rem}
-    .logo{font-size:1.1rem}
-    .frame iframe{transform:scale(.28)}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  @media (min-width:901px){.foot{padding-right:110px}}
-  @media (max-width:900px){footer{padding-bottom:110px}.foot-right{align-items:flex-start}}
-
-  /* Vito, o mascote */
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
-  @keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
-  .vito-hero{position:absolute;left:-70px;bottom:-110px;width:210px;z-index:3;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(139,92,246,.35))}
-  .vito-say,.vm-say{position:absolute;left:110px;bottom:105px;z-index:4;max-width:240px;background:rgba(10,15,28,.94);border:1px solid rgba(34,211,238,.45);color:var(--ink);font-size:.95rem;font-weight:600;line-height:1.35;padding:12px 16px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 30px -10px rgba(34,211,238,.45);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
-  .vito-say.show,.vm-say.show{opacity:1;transform:none}
-  .vito-say b,.vm-say b{color:var(--cyan)}
-  .vito-hero{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-  .vito-hero:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:24px}
-  .vito-hero svg,.vm-bot svg{display:block;width:100%;height:auto;overflow:visible}
-  .v-face{transition:transform .18s ease-out}
-  .v-eyes{transform-box:fill-box;transform-origin:center;transition:transform .08s}
-  .v-blink .v-eyes{transform:scaleY(.12)}
-  .v-orb{animation:vorb 2.2s ease-in-out infinite}
-  @keyframes vorb{50%{opacity:.45}}
-  .v-jump svg{animation:vjump .55s cubic-bezier(.3,1.6,.5,1)}
-  @keyframes vjump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-26px) scale(1.06,.94)}60%{transform:translateY(0) scale(.96,1.04)}100%{transform:none}}
-  .v-hearts,.v-confetti{animation:vfloat 1.6s ease-out infinite}
-  @keyframes vfloat{0%{transform:translateY(8px);opacity:.3}50%{opacity:1}100%{transform:translateY(-14px);opacity:.2}}
-  .vito-mini{position:fixed;left:14px;bottom:14px;z-index:62;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .4s,transform .4s}
-  .vito-mini.on{opacity:1;pointer-events:auto;transform:none}
-  .vm-bot{display:block;width:80px;background:none;border:0;padding:0;cursor:pointer;animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(139,92,246,.45));-webkit-tap-highlight-color:transparent}
-  .vm-say{left:86px;bottom:34px;width:max-content;max-width:min(250px,calc(100vw - 200px))}
-  .vm-menu{position:absolute;left:0;bottom:104px;width:250px;display:none;background:#0a0f1c;border:1px solid rgba(34,211,238,.4);border-radius:18px;padding:12px;box-shadow:0 20px 50px -15px rgba(0,0,0,.7)}
-  body.vito-on .wa-tip{opacity:0;pointer-events:none}
-  .vm-menu.open{display:grid;gap:6px;animation:pop .3s ease}
-  .vm-head{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px;font-size:.95rem}
-  .vm-close{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer;line-height:1}
-  .vm-menu a,.vm-fun{display:block;text-align:left;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.2s}
-  .vm-menu a:hover,.vm-fun:hover{border-color:var(--cyan);color:var(--cyan)}
-  .vm-menu a.wa-link{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.45)}
-  .vito-say b{color:var(--cyan)}
-  .vito-think{display:block;width:120px;margin:0 auto 6px;animation:bob 5s ease-in-out infinite}
-  .vito-party{display:block;width:150px;margin:-130px auto 4px;animation:bob 3.5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(226,70,239,.35))}
-  .cta-box{position:relative}
-  section.cta-sec{padding-top:150px}
-  .wa-tip{position:fixed;right:92px;bottom:30px;z-index:61;display:flex;align-items:center;gap:10px;background:rgba(10,15,28,.95);border:1px solid rgba(37,211,102,.5);border-radius:16px;padding:8px 34px 8px 8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);color:var(--ink);font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transform:translateY(10px);transition:.4s}
-  .wa-tip.show{opacity:1;pointer-events:auto;transform:none}
-  .wa-tip img{width:44px;height:50px;object-fit:contain}
-  .wa-tip small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
-  .wa-tip button{position:absolute;top:4px;right:6px;background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer;line-height:1;padding:4px}
-  @media (max-width:900px){
-    .vito-hero{width:150px;left:-6px;bottom:-90px}
-    .hero{padding-bottom:140px}
-    .vito-say{left:118px;bottom:40px;max-width:200px;font-size:.88rem}
-    .wa-tip{right:86px;bottom:30px;max-width:190px;padding:6px 30px 6px 6px;font-size:.85rem}
-    .wa-tip small{display:none}
-    .wa-tip img{width:34px;height:40px}
-  }
-  @media (prefers-reduced-motion:reduce){.vm-bot,.vito-hero{animation:none}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <div class="bg-fx"></div>
 
-<!-- O número do WhatsApp fica na constante WHATSAPP no final deste arquivo -->
+<!-- O número do WhatsApp fica em js/site.js -->
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="Vitre"><span class="logo-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="12,10 34,10 50,62 66,10 88,10 61,90 39,90" fill="#fff"/></svg></span><b>VITRE</b></a>
+    <a href="index.html" class="logo" aria-label="Vitre"><img class="logo-img" src="img/logo-vitre.svg" alt=""><span class="logo-word">v<span class="i">ı</span>tre</span></a>
     <nav class="menu">
-      <a href="#beneficios">Benefícios</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#planos">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#sistemas">Apps e Sistemas</a>
+      <a href="portfolio.html">Portfólio</a>
+      <a href="orcamento.html">Orçamento</a>
+      <a href="index.html#duvidas">Dúvidas</a>
     </nav>
     <div class="nav-actions">
-      <a class="ig-btn" href="https://instagram.com/vitre.sites" target="_blank" rel="noopener" aria-label="Instagram da Vitre (@vitre.sites)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg></a>
+      <a class="ig-btn" href="https://instagram.com/vitre.works" target="_blank" rel="noopener" aria-label="Instagram da Vitre (@vitre.works)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg></a>
       <a class="btn btn-glow wa-link" href="#">Fale conosco</a>
     </div>
   </div>
@@ -285,15 +36,15 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="tag"><span class="dot"></span>Vitre · Seu negócio em destaque</span>
-        <h1>A <span class="grad">vitrine digital</span> do seu negócio.</h1>
-        <p>Criamos sites modernos, rápidos e prontos para celular, que transformam visitantes em clientes direto no seu WhatsApp.</p>
+        <span class="tag"><span class="dot"></span>Vitre · Estúdio de tecnologia</span>
+        <h1>Da <span class="grad">vitrine digital</span> ao sistema que roda o seu negócio.</h1>
+        <p>Criamos sites, aplicativos e sistemas sob medida: tecnologia que traz clientes, organiza a rotina e trabalha por você.</p>
         <div class="hero-actions">
-          <a class="btn btn-glow wa-link" href="#">Quero meu site</a>
-          <a class="btn btn-line" href="#portfolio">Ver portfólio</a>
+          <a class="btn btn-glow wa-link" href="#">Quero um orçamento</a>
+          <a class="btn btn-line" href="#servicos">Ver serviços</a>
         </div>
         <div class="pills">
-          <span class="pill">Entrega em até <b>7 dias</b></span>
+          <span class="pill"><b>Sites</b> · <b>Apps</b> · <b>Sistemas</b></span>
           <span class="pill"><b>Prévia</b> antes de pagar</span>
           <span class="pill">Atendimento <b>100% online</b></span>
         </div>
@@ -315,27 +66,89 @@
     </div>
   </section>
 
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">O QUE FAZEMOS</span>
+        <h2>Tecnologia sob medida para cada fase do seu negócio</h2>
+        <p>Do primeiro site ao sistema que automatiza a sua operação. Você conta o problema, a gente encontra a solução.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+          <span class="svc-tag">VITRE SITES</span>
+          <h3>Sua vitrine na internet</h3>
+          <ul>
+            <li>Apareça no Google</li>
+            <li>Clientes direto no WhatsApp</li>
+            <li>Perfeito no celular</li>
+            <li>Entrega em até 7 dias</li>
+          </ul>
+          <a class="btn btn-line" href="orcamento.html">Pedir orçamento</a>
+        </div>
+        <div class="card svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <span class="svc-tag">VITRE APPS</span>
+          <h3>Seu app no celular do cliente</h3>
+          <ul>
+            <li>Android, iOS e web</li>
+            <li>Com a sua marca e as suas cores</li>
+            <li>Agendamentos, pedidos e área do cliente</li>
+            <li>Publicado nas lojas</li>
+          </ul>
+          <a class="btn btn-line" href="demos/app.html" target="_blank">Testar um app</a>
+        </div>
+        <div class="card svc reveal">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+          <span class="svc-tag">VITRE SISTEMAS</span>
+          <h3>Menos planilha, mais resultado</h3>
+          <ul>
+            <li>Painéis de gestão e controle</li>
+            <li>Cobrança por Pix e lembretes no WhatsApp</li>
+            <li>Automações de tarefas repetitivas</li>
+            <li>Integrações com o que você já usa</li>
+          </ul>
+          <a class="btn btn-line" href="portfolio.html#demos">Testar as demos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="pense">
     <div class="wrap">
       <div class="sec-head reveal">
         <img class="vito-think" src="img/vito-pensando.svg" alt="Vito, o mascote da Vitre, pensando">
-        <span class="kicker">PARE E PENSE</span>
-        <h2>Três perguntas sobre o seu negócio</h2>
-        <p>Responda com sinceridade. Só você vai saber a resposta.</p>
+        <span class="kicker">TESTE DE 30 SEGUNDOS</span>
+        <h2>Seu negócio está perdendo clientes sem você perceber?</h2>
+        <p>5 perguntas rápidas, sem cadastro. No final você recebe um diagnóstico do que está travando o seu crescimento.</p>
       </div>
-      <div class="think">
-        <div class="card q reveal"><h3>Quando alguém procura o seu serviço no Google, quem aparece: você ou o seu concorrente?</h3><p>Quem não aparece na busca simplesmente não entra na lista de opções do cliente.</p></div>
-        <div class="card q reveal"><h3>Se um cliente quiser te conhecer às 23h de um domingo, onde ele vai encontrar você?</h3><p>Seu horário termina. A curiosidade do cliente, não. Um site responde por você a qualquer hora.</p></div>
-        <div class="card q reveal"><h3>Quantos clientes já desistiram de você sem que você nem soubesse?</h3><p>Muita gente pesquisa antes de chamar. Se não acha nada, vai para o próximo, e você nunca fica sabendo.</p></div>
+
+      <div class="quiz card reveal" id="quiz" aria-live="polite">
+        <div class="qz-top"><span id="qzStep">Pergunta 1 de 5</span><span id="qzPct">0%</span></div>
+        <div class="qz-bar"><i id="qzFill"></i></div>
+
+        <div id="qzBody"></div>
+
+        <div class="qz-result" id="qzResult" hidden>
+          <span class="kicker" id="qzLevel"></span>
+          <h3 id="qzTitle"></h3>
+          <p id="qzText"></p>
+          <div class="qz-meter"><i id="qzMeter"></i></div>
+          <ul id="qzRecs"></ul>
+          <div class="qz-actions">
+            <a class="btn btn-glow" id="qzWa" href="#" target="_blank" rel="noopener">Receber meu plano grátis no WhatsApp</a>
+            <button class="btn btn-line" type="button" id="qzAgain">Refazer o teste</button>
+          </div>
+          <small class="qz-note">O diagnóstico é gratuito e sem compromisso. A gente responde com o caminho mais simples para o seu caso.</small>
+        </div>
       </div>
-      <p class="think-end reveal">Quem não é visto não é lembrado.<br><span class="grad">E quem não é lembrado não é escolhido.</span></p>
     </div>
   </section>
 
   <section id="beneficios">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">POR QUE TER UM SITE</span>
+        <span class="kicker">VITRE SITES · POR QUE TER UM SITE</span>
         <h2>Seu negócio aberto 24 horas na internet</h2>
         <p>O Instagram ajuda, mas é o site que passa confiança e faz você ser encontrado no Google.</p>
       </div>
@@ -350,46 +163,6 @@
     </div>
   </section>
 
-  <section id="portfolio">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">PORTFÓLIO</span>
-        <h2>Veja o que podemos criar para você</h2>
-        <p>Cada negócio tem seu estilo. Clique e navegue pelos modelos completos.</p>
-      </div>
-      <div class="port">
-        <a class="proj reveal" href="modelos/barbearia.html" target="_blank">
-          <div class="frame"><iframe src="modelos/barbearia.html" loading="lazy" tabindex="-1" title="Prévia Barbearia"></iframe></div>
-          <div class="proj-body"><h3>Barbearia</h3><p>Visual escuro e dourado, tabela de preços, equipe e clube de assinatura.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/estetica.html" target="_blank">
-          <div class="frame"><iframe src="modelos/estetica.html" loading="lazy" tabindex="-1" title="Prévia Clínica de estética"></iframe></div>
-          <div class="proj-body"><h3>Clínica de estética</h3><p>Elegante e delicado, com tratamentos, equipe e avaliação gratuita.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/restaurante.html" target="_blank">
-          <div class="frame"><iframe src="modelos/restaurante.html" loading="lazy" tabindex="-1" title="Prévia Restaurante"></iframe></div>
-          <div class="proj-body"><h3>Restaurante</h3><p>Cardápio com abas, eventos, galeria e reservas.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/dentista.html" target="_blank">
-          <div class="frame"><iframe src="modelos/dentista.html" loading="lazy" tabindex="-1" title="Prévia Consultório odontológico"></iframe></div>
-          <div class="proj-body"><h3>Consultório odontológico</h3><p>Limpo e confiável, com especialidades, dentistas e convênios.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/advocacia.html" target="_blank">
-          <div class="frame"><iframe src="modelos/advocacia.html" loading="lazy" tabindex="-1" title="Prévia Escritório de advocacia"></iframe></div>
-          <div class="proj-body"><h3>Escritório de advocacia</h3><p>Sóbrio e elegante, com áreas de atuação, seguindo as regras da OAB.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/academia.html" target="_blank">
-          <div class="frame"><iframe src="modelos/academia.html" loading="lazy" tabindex="-1" title="Prévia Academia"></iframe></div>
-          <div class="proj-body"><h3>Academia</h3><p>Impactante, com modalidades, planos e grade de horários.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-        <a class="proj reveal" href="modelos/petshop.html" target="_blank">
-          <div class="frame"><iframe src="modelos/petshop.html" loading="lazy" tabindex="-1" title="Prévia Pet shop"></iframe></div>
-          <div class="proj-body"><h3>Pet shop</h3><p>Alegre e colorido, com preços por porte e leva e traz.</p><span class="chip">Projeto conceito</span></div>
-        </a>
-      </div>
-      <p class="port-note">Modelos de demonstração com negócios fictícios. Seu site é criado do zero, com a sua identidade.</p>
-    </div>
-  </section>
 
   <section class="statement">
     <div class="wrap reveal">
@@ -398,94 +171,52 @@
     </div>
   </section>
 
-  <section id="planos">
+  <section id="atalhos">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="kicker">PLANOS</span>
-        <h2>Simples, transparentes, sem surpresa</h2>
-        <p>Quanto vale um cliente novo para você? Se o site trouxer só um, ele provavelmente já se pagou.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card plan reveal">
-          <h3>Página Única</h3>
-          <p>Ideal para começar e divulgar seu serviço.</p>
-          <div class="from">a partir de</div>
-          <div class="price">R$ 300</div>
-          <ul>
-            <li>1 página completa</li>
-            <li>Botão de WhatsApp</li>
-            <li>Versão para celular</li>
-            <li>Mapa e contatos</li>
-            <li>Entrega em até 5 dias</li>
-          </ul>
-          <a class="btn btn-line wa-link" data-msg="Olá! Tenho interesse no plano Página Única." href="#">Quero este</a>
-        </div>
-        <div class="card plan featured reveal">
-          <span class="badge">Mais completo</span>
-          <h3>Site Profissional</h3>
-          <p>Para negócios que querem se destacar de vez.</p>
-          <div class="from">a partir de</div>
-          <div class="price">R$ 600</div>
-          <ul>
-            <li>Até 5 páginas</li>
-            <li>Textos escritos para vender</li>
-            <li>Galeria de fotos e serviços</li>
-            <li>Otimizado para o Google</li>
-            <li>Configuração do Google Meu Negócio</li>
-            <li>Entrega em até 7 dias</li>
-          </ul>
-          <a class="btn btn-glow wa-link" data-msg="Olá! Tenho interesse no plano Site Profissional." href="#">Quero este</a>
-        </div>
-        <div class="card plan reveal">
-          <h3>Sob Medida</h3>
-          <p>Projetos maiores ou com funções especiais.</p>
-          <div class="from">valor</div>
-          <div class="price"><small>sob orçamento</small></div>
-          <ul>
-            <li>Páginas ilimitadas</li>
-            <li>Agendamento online</li>
-            <li>Catálogo de produtos</li>
-            <li>Blog</li>
-            <li>Prazo combinado</li>
-          </ul>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero um orçamento para um site sob medida." href="#">Pedir orçamento</a>
-        </div>
-      </div>
-      <div class="care reveal">
-        <div>
-          <h3>Plano Cuidado Vitre</h3>
-          <p>Hospedagem, atualizações de texto e fotos, backups e suporte. Você não se preocupa com nada.</p>
-        </div>
-        <div class="price">R$ 79<small>/mês</small></div>
+      <div class="grid-3 grid-2">
+        <a class="card teaser reveal" href="portfolio.html"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div><h3>Portfólio</h3><p>Modelos de sites por nicho e demonstrações de apps e sistemas que você pode testar.</p><span class="go">Ver portfólio →</span></a>
+        <a class="card teaser reveal" href="orcamento.html"><div class="icon"><svg viewBox="0 0 24 24"><path d="M20 12V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="M4 9h16"/><circle cx="18" cy="17" r="3"/></svg></div><h3>Orçamento</h3><p>Escolha o que você precisa e a mensagem vai pronta para o nosso WhatsApp.</p><span class="go">Pedir orçamento →</span></a>
       </div>
     </div>
   </section>
 
-  <section>
+
+  <section id="sistemas">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">SEM RISCO</span>
-        <h2>Você só paga o restante se aprovar</h2>
+        <span class="kicker">VITRE APPS &amp; SISTEMAS</span>
+        <h2>O seu problema. Uma solução feita para ele.</h2>
+        <p>Quando o site não basta, a gente constrói a ferramenta: para você, para a sua equipe ou para os seus clientes.</p>
       </div>
-      <div class="trust">
-        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Prévia antes de tudo</h3><p>Você vê o site funcionando num link antes de ele ir ao ar.</p></div>
-        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h3>Ajustes inclusos</h3><p>Não gostou de algo? A gente ajusta até ficar do seu jeito.</p></div>
-        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>O site é seu</h3><p>Domínio no seu nome e todos os arquivos entregues a você.</p></div>
+      <div class="grid-3 grid-2">
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Sistemas web</h3><p>Painéis de gestão, áreas do cliente e ferramentas internas que substituem planilhas e processos no papel.</p></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Aplicativos mobile</h3><p>Apps para Android e iOS com a sua marca, publicados nas lojas e prontos para o seu cliente baixar.</p></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Automações</h3><p>Lembretes, cobranças, relatórios e avisos que acontecem sozinhos, sem ninguém precisar lembrar.</p></div>
+        <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Integrações</h3><p>Conectamos o seu sistema a Pix, WhatsApp, planilhas e outras ferramentas que você já usa.</p></div>
+      </div>
+
+      <div class="care reveal" style="margin-top:40px">
+        <div>
+          <h3>Tem uma ideia de app ou sistema?</h3>
+          <p>Conte o que você precisa. A gente responde com um caminho e um orçamento sem compromisso.</p>
+        </div>
+        <a class="btn btn-glow wa-link" data-msg="Olá! Tenho uma ideia de app/sistema e quero um orçamento." href="#">Contar minha ideia</a>
       </div>
     </div>
   </section>
+
 
   <section id="como-funciona">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">PROCESSO</span>
-        <h2>Do primeiro contato ao site no ar</h2>
+        <h2>Da conversa ao projeto no ar</h2>
       </div>
       <div class="steps">
-        <div class="step reveal"><span class="n">1</span><h3>Conversa</h3><p>Você conta sobre seu negócio pelo WhatsApp e escolhe o plano.</p></div>
-        <div class="step reveal"><span class="n">2</span><h3>Criação</h3><p>Montamos o site com suas cores, fotos e informações.</p></div>
-        <div class="step reveal"><span class="n">3</span><h3>Prévia e ajustes</h3><p>Você recebe um link para ver e pede os ajustes que quiser.</p></div>
-        <div class="step reveal"><span class="n">4</span><h3>No ar!</h3><p>Publicamos com seu domínio e seu negócio ganha uma vitrine 24h.</p></div>
+        <div class="step reveal"><span class="n">1</span><h3>Conversa</h3><p>Você conta sobre o seu negócio pelo WhatsApp e a gente indica a melhor solução.</p></div>
+        <div class="step reveal"><span class="n">2</span><h3>Criação</h3><p>Montamos as telas com as suas cores, fotos e informações.</p></div>
+        <div class="step reveal"><span class="n">3</span><h3>Prévia e ajustes</h3><p>Você recebe um link para testar e pede os ajustes que quiser.</p></div>
+        <div class="step reveal"><span class="n">4</span><h3>No ar e suporte</h3><p>Publicamos e seguimos junto para manter e evoluir o que foi criado.</p></div>
       </div>
     </div>
   </section>
@@ -496,8 +227,10 @@
       <div class="faq">
         <details><summary>Preciso já ter um domínio (www)?</summary><p>Não. A gente te ajuda a escolher e registrar o domínio no Registro.br. Um .com.br custa cerca de R$ 40 por ano.</p></details>
         <details><summary>Como funciona o pagamento?</summary><p>50% para começar e 50% na entrega, depois que você aprovar a prévia. Aceitamos Pix e cartão.</p></details>
-        <details><summary>Sou obrigado a pagar mensalidade?</summary><p>Não. O Plano Cuidado é opcional. Sem ele, você paga apenas o domínio por ano, e alterações futuras são cobradas à parte.</p></details>
-        <details><summary>Posso alterar o site depois?</summary><p>Sim! No Plano Cuidado as alterações simples estão incluídas. Fora dele, fazemos um orçamento rápido.</p></details>
+        <details><summary>Sou obrigado a pagar mensalidade?</summary><p>Não. A manutenção mensal é opcional. Sem ele, você paga apenas o domínio por ano, e alterações futuras são cobradas à parte.</p></details>
+        <details><summary>Posso alterar o site depois?</summary><p>Sim! Com a manutenção mensal, as alterações simples estão incluídas. Fora dele, fazemos um orçamento rápido.</p></details>
+        <details><summary>Vocês fazem aplicativos e sistemas, ou só sites?</summary><p>Fazemos os três: sites, aplicativos (Android, iOS e web) e sistemas sob medida, como painéis de gestão, automações e integrações com Pix e WhatsApp.</p></details>
+        <details><summary>Quanto custa um app ou sistema?</summary><p>Depende do tamanho do projeto. Você conta a ideia pelo WhatsApp e a gente devolve um orçamento com escopo, prazo e valor fechados antes de começar.</p></details>
         <details><summary>Vocês atendem qualquer cidade?</summary><p>Sim, o atendimento é 100% online, para todo o Brasil.</p></details>
       </div>
     </div>
@@ -509,7 +242,7 @@
         <img class="vito-party" src="img/vito-comemorando.svg" alt="Vito, o mascote da Vitre, comemorando">
         <span class="kicker">VAMOS COMEÇAR?</span>
         <h2>Enquanto você pensa, seu concorrente <span class="grad">já está na vitrine</span>.</h2>
-        <p>Dê o primeiro passo hoje. Chama a gente no WhatsApp e receba uma proposta sem compromisso.</p>
+        <p>Site, app ou sistema: chama a gente no WhatsApp e receba uma proposta sem compromisso.</p>
         <a class="btn btn-glow wa-link" href="#">Falar no WhatsApp</a>
       </div>
     </div>
@@ -518,65 +251,32 @@
 
 <footer>
   <div class="wrap foot">
-    <div><a href="#" class="logo" style="font-size:1rem"><span class="logo-mark" style="width:28px;height:28px"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="12,10 34,10 50,62 66,10 88,10 61,90 39,90" fill="#fff"/></svg></span><b>VITRE</b></a><p class="slogan">Seu negócio em destaque.</p></div>
-    <div class="foot-right"><a class="ig-link" href="https://instagram.com/vitre.sites" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg>@vitre.sites</a><span>© <span id="ano"></span> Vitre Sites · vitresites.com.br</span></div>
+    <div><a href="index.html" class="logo" style="font-size:1.35rem"><img class="logo-img" src="img/logo-vitre.svg" alt=""><span class="logo-word">v<span class="i">ı</span>tre</span></a><p class="slogan">Sites, apps e sistemas sob medida.</p></div>
+    <div class="foot-right"><a class="ig-link" href="https://instagram.com/vitre.works" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="dot"/></svg>@vitre.works</a><span>© <span id="ano"></span> Vitre · Estúdio de tecnologia · Brasília</span></div>
   </div>
 </footer>
 
 <div class="vito-mini" id="vitoMini">
   <div class="vm-menu" role="dialog" aria-label="Menu do Vito">
-    <div class="vm-head"><b>Oi! Como posso ajudar? 👋</b><button class="vm-close" type="button" aria-label="Fechar menu">×</button></div>
+    <div class="vm-head"><b>Oiii! O Vito pode ajudar? 👋</b><button class="vm-close" type="button" aria-label="Fechar menu">×</button></div>
     <a class="wa-link" data-msg="Olá! O Vito me mandou aqui: quero um site para o meu negócio." href="#">💬 Quero um site</a>
-    <a href="#planos">💰 Ver preços</a>
-    <a href="#portfolio">🎨 Ver portfólio</a>
-    <a href="#duvidas">❓ Tirar dúvidas</a>
-    <button class="vm-fun" type="button">💜 Dar um oi pro Vito</button>
+    <a class="wa-link" data-msg="Olá! O Vito me mandou aqui: quero um app ou sistema." href="#">📱 Quero um app ou sistema</a>
+    <a href="orcamento.html">💰 Pedir orçamento</a>
+    <a href="portfolio.html">🎨 Ver portfólio</a>
+    <a href="portfolio.html#demos">🧪 Testar apps e sistemas</a>
+    <a href="index.html#duvidas">❓ Tirar dúvidas</a>
+    <button class="vm-fun" type="button">⚡ Ver os poderes do Vito</button>
   </div>
   <div class="vm-say" aria-live="polite"></div>
   <button class="vm-bot" type="button" aria-label="Abrir o menu do Vito"></button>
 </div>
-<div class="wa-tip" id="waTip" role="status"><img src="img/vito-tranquilo.svg" alt=""><div>Dúvidas? Fala com a gente!<small>Respondemos rapidinho no WhatsApp</small></div><button type="button" aria-label="Fechar" id="waTipX">×</button></div>
+<div class="wa-tip" id="waTip" role="status"><img src="img/vito-tranquilo.svg" alt=""><div>Dúvida? O Vito chama a equipe!<small>A gente responde rapidinho no WhatsApp</small></div><button type="button" aria-label="Fechar" id="waTipX">×</button></div>
 <a class="wa-float wa-link" href="#" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.5 6.2 1.5 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4C5.9 20 5.4 18 5.4 16 5.4 10.2 10.2 5.4 16 5.4S26.6 10.2 26.6 16 21.8 26.6 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5.1.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>
 </a>
 
-<script>
-  // Seu WhatsApp (55 + DDD + número)
-  const WHATSAPP = "5561998432799";
-  const MSG_PADRAO = "Olá! Vim pelo site da Vitre e quero saber mais sobre a criação de um site.";
-
-  document.querySelectorAll(".wa-link").forEach(a => {
-    const msg = a.dataset.msg || MSG_PADRAO;
-    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-    a.target = "_blank";
-    a.rel = "noopener";
-  });
-  document.getElementById("ano").textContent = new Date().getFullYear();
-
-  // Animação ao rolar
-  const els = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
-    }), { threshold: .12 });
-    els.forEach(el => io.observe(el));
-  } else {
-    els.forEach(el => el.classList.add("on"));
-  }
-
-  // Balão do Vito perto do botão do WhatsApp
-  const tip = document.getElementById("waTip");
-  let tipOff = false;
-  try { tipOff = sessionStorage.getItem("vitoTip") === "off"; } catch (e) {}
-  if (tip && !tipOff) {
-    setTimeout(() => tip.classList.add("show"), 4000);
-    setTimeout(() => tip.classList.remove("show"), 16000);
-    document.getElementById("waTipX").addEventListener("click", () => {
-      tip.classList.remove("show");
-      try { sessionStorage.setItem("vitoTip", "off"); } catch (e) {}
-    });
-  }
-</script>
+<script src="js/site.js"></script>
+<script src="js/quiz.js"></script>
 <script src="js/vito.js"></script>
 </body>
 </html>

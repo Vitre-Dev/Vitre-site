@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de gestão | Demonstração Vitre</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--side:#0f172a;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#6366f1;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--r:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select{font:inherit}
+.demo{background:linear-gradient(90deg,#22d3ee,#a855f7);color:#05070d;text-align:center;font-size:.8rem;font-weight:600;padding:7px 12px}
+.demo a{text-decoration:underline}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 32px)}
+aside{background:var(--side);color:#cbd5e1;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{color:#fff;font-weight:700;font-size:1.1rem;padding:0 10px 20px;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal}
+.tab{background:none;border:0;color:inherit;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tab:hover{background:rgba(255,255,255,.06)}
+.tab.on{background:var(--accent);color:#fff}
+.side-foot{margin-top:auto;font-size:.8rem;color:#64748b;padding:10px}
+main{padding:28px;overflow:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-size:1.5rem}
+.sub{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kpi small{color:var(--muted);display:block}
+.kpi b{font-size:1.6rem;display:block;margin:4px 0}
+.kpi span{font-size:.82rem;color:var(--ok);font-weight:600}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar div{width:100%;background:linear-gradient(#818cf8,var(--accent));border-radius:8px 8px 3px 3px;transition:height .8s}
+.bar small{color:var(--muted);font-size:.75rem}
+h2{font-size:1.05rem;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:.82rem;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.p-ok{background:#dcfce7;color:var(--ok)}.p-warn{background:#fef3c7;color:var(--warn)}.p-bad{background:#fee2e2;color:var(--bad)}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:#eef2ff;color:var(--accent);padding:7px 12px;font-size:.85rem}
+.btn:hover{filter:brightness(1.07)}
+.search{border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:240px;background:#fff}
+.agenda li{list-style:none;display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.agenda time{font-weight:700;color:var(--accent);width:54px}
+.agenda small{color:var(--muted);display:block}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;right:20px;bottom:20px;background:#0f172a;color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;transition:.3s;z-index:9;max-width:320px}
+.toast.show{transform:none;opacity:1}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;place-items:center;z-index:8;padding:16px}
+.modal.open{display:grid}
+.modal form{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:380px;display:grid;gap:12px}
+.modal input,.modal select{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cta{margin-top:20px;background:linear-gradient(120deg,#eef2ff,#faf5ff);border:1px solid #e0e7ff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta a{background:#25d366;color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.tbl-wrap{overflow-x:auto}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{flex-direction:row;overflow-x:auto;padding:10px;gap:6px;scrollbar-width:none}
+  aside::-webkit-scrollbar{display:none}
+  .brand,.side-foot{display:none}
+  .tab{white-space:nowrap}
+  main{padding:18px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .search{min-width:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração interativa com dados fictícios · Clique à vontade · Feito pela <a href="../index.html">Vitre</a></div>
+<div class="app">
+  <aside>
+    <div class="brand"><i>✦</i>Studio Forma</div>
+    <button class="tab on" data-v="inicio">📊 Início</button>
+    <button class="tab" data-v="clientes">👥 Clientes</button>
+    <button class="tab" data-v="cobrancas">💳 Cobranças</button>
+    <button class="tab" data-v="agenda">📅 Agenda</button>
+    <div class="side-foot">Sistema de gestão<br>feito sob medida</div>
+  </aside>
+  <main>
+    <section class="view on" id="inicio">
+      <div class="top"><div><h1>Bom dia, Ana 👋</h1><p class="sub">Resumo do seu negócio neste mês</p></div></div>
+      <div class="kpis">
+        <div class="card kpi"><small>Faturamento</small><b id="kFat">R$ 0</b><span>▲ 18% vs. mês passado</span></div>
+        <div class="card kpi"><small>Clientes ativos</small><b id="kCli">0</b><span>▲ 6 novos</span></div>
+        <div class="card kpi"><small>A receber</small><b id="kRec">R$ 0</b><span style="color:var(--warn)">● <span id="kPend">0</span> pendentes</span></div>
+        <div class="card kpi"><small>Atendimentos hoje</small><b id="kHoje">0</b><span>Agenda 80% cheia</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Faturamento por mês</h2><div class="chart" id="chart"></div></div>
+        <div class="card"><h2>Próximos atendimentos</h2><ul class="agenda" id="proximos"></ul></div>
+      </div>
+    </section>
+
+    <section class="view" id="clientes">
+      <div class="top"><div><h1>Clientes</h1><p class="sub">Tudo num lugar só, sem planilha</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="search" id="busca" placeholder="Buscar cliente..."><button class="btn" id="novo">+ Novo cliente</button></div></div>
+      <div class="card tbl-wrap"><table><thead><tr><th>Nome</th><th>Plano</th><th>Desde</th><th>Situação</th></tr></thead><tbody id="tbCli"></tbody></table></div>
+    </section>
+
+    <section class="view" id="cobrancas">
+      <div class="top"><div><h1>Cobranças</h1><p class="sub">Pix com baixa automática e lembrete no WhatsApp</p></div></div>
+      <div class="card tbl-wrap"><table><thead><tr><th>Cliente</th><th>Valor</th><th>Vencimento</th><th>Status</th><th></th></tr></thead><tbody id="tbCob"></tbody></table></div>
+    </section>
+
+    <section class="view" id="agenda">
+      <div class="top"><div><h1>Agenda de hoje</h1><p class="sub">Os clientes marcam sozinhos pelo link</p></div></div>
+      <div class="card"><ul class="agenda" id="agendaHoje"></ul></div>
+    </section>
+
+    <div class="card cta"><div><b>Quer um sistema assim para o seu negócio?</b><p class="sub">A Vitre cria do zero, com as funções que você precisa.</p></div><a id="wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+  </main>
+</div>
+
+<div class="modal" id="modal"><form id="form">
+  <h2>Novo cliente</h2>
+  <input name="nome" placeholder="Nome do cliente" required>
+  <select name="plano"><option>Mensal</option><option>Trimestral</option><option>Avulso</option></select>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP = "5561998432799";
+document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Olá! Vi a demonstração do painel de gestão no site da Vitre e quero um sistema assim.");
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const clientes = [
+  ["Mariana Costa","Mensal","jan/2026","ok"],["Pedro Almeida","Trimestral","mar/2026","ok"],["Juliana Rocha","Mensal","fev/2026","warn"],
+  ["Rafael Souza","Avulso","out/2026","ok"],["Camila Ferreira","Mensal","jun/2026","bad"],["Lucas Martins","Trimestral","ago/2026","ok"],
+  ["Beatriz Lima","Mensal","set/2026","ok"],["Gabriel Nunes","Mensal","nov/2026","ok"]
+].map(c => ({ nome: c[0], plano: c[1], desde: c[2], st: c[3] }));
+const cobr = [
+  ["Mariana Costa",180,"05/12","ok"],["Juliana Rocha",180,"28/11","warn"],["Camila Ferreira",180,"15/11","bad"],
+  ["Pedro Almeida",480,"10/12","ok"],["Lucas Martins",480,"30/11","warn"],["Beatriz Lima",180,"02/12","warn"]
+].map(c => ({ nome: c[0], valor: c[1], venc: c[2], st: c[3] }));
+const hoje = [["08:00","Mariana Costa","Avaliação"],["09:30","Pedro Almeida","Treino funcional"],["11:00","Beatriz Lima","Pilates"],["14:00","Rafael Souza","Avaliação"],["16:30","Gabriel Nunes","Treino funcional"],["18:00","Juliana Rocha","Pilates"]];
+const ST = { ok: ["Pago","p-ok"], warn: ["Pendente","p-warn"], bad: ["Atrasado","p-bad"] };
+const STC = { ok: ["Em dia","p-ok"], warn: ["A vencer","p-warn"], bad: ["Atrasado","p-bad"] };
+
+function toast(t){ const e=document.getElementById("toast"); e.innerHTML=t; e.classList.add("show"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("show"),3200); }
+function kpis(){
+  document.getElementById("kFat").textContent = brl(12480 + cobr.filter(c=>c.st==="ok").reduce((s,c)=>s+c.valor,0));
+  document.getElementById("kCli").textContent = clientes.length + 40;
+  const pend = cobr.filter(c=>c.st!=="ok");
+  document.getElementById("kRec").textContent = brl(pend.reduce((s,c)=>s+c.valor,0));
+  document.getElementById("kPend").textContent = pend.length;
+  document.getElementById("kHoje").textContent = hoje.length;
+}
+function renderCli(){
+  const q = document.getElementById("busca").value.toLowerCase();
+  document.getElementById("tbCli").innerHTML = clientes.filter(c=>c.nome.toLowerCase().includes(q)).map(c =>
+    `<tr><td><b>${c.nome}</b></td><td>${c.plano}</td><td>${c.desde}</td><td><span class="pill ${STC[c.st][1]}">${STC[c.st][0]}</span></td></tr>`).join("") || `<tr><td colspan="4" class="sub">Nenhum cliente encontrado.</td></tr>`;
+}
+function renderCob(){
+  document.getElementById("tbCob").innerHTML = cobr.map((c,i) =>
+    `<tr><td><b>${c.nome}</b></td><td>${brl(c.valor)}</td><td>${c.venc}</td><td><span class="pill ${ST[c.st][1]}">${ST[c.st][0]}</span></td>
+     <td style="white-space:nowrap">${c.st==="ok" ? "" : `<button class="btn ghost" data-lem="${i}">Lembrar no WhatsApp</button> <button class="btn ghost" data-pg="${i}">Recebi</button>`}</td></tr>`).join("");
+}
+function renderAgenda(){
+  const li = h => `<li><time>${h[0]}</time><div><b>${h[1]}</b><small>${h[2]}</small></div></li>`;
+  document.getElementById("agendaHoje").innerHTML = hoje.map(li).join("");
+  document.getElementById("proximos").innerHTML = hoje.slice(0,4).map(li).join("");
+}
+function chart(){
+  const d = [["Jun",8.2],["Jul",9.1],["Ago",8.7],["Set",10.4],["Out",11.2],["Nov",13.4]];
+  const el = document.getElementById("chart");
+  el.innerHTML = d.map(x=>`<div class="bar"><div style="height:0" data-h="${x[1]/14*100}%"></div><small>${x[0]}</small></div>`).join("");
+  requestAnimationFrame(()=>setTimeout(()=>el.querySelectorAll("[data-h]").forEach(b=>b.style.height=b.dataset.h),60));
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on", x===t));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id===t.dataset.v));
+  if (t.dataset.v==="inicio") chart();
+}));
+document.getElementById("busca").addEventListener("input", renderCli);
+document.getElementById("tbCob").addEventListener("click", e => {
+  const l = e.target.dataset.lem, p = e.target.dataset.pg;
+  if (l !== undefined) toast(`💬 Lembrete enviado para <b>${cobr[l].nome}</b> com o link do Pix.`);
+  if (p !== undefined) { cobr[p].st = "ok"; renderCob(); kpis(); toast(`✅ Pagamento de <b>${cobr[p].nome}</b> registrado.`); }
+});
+const modal = document.getElementById("modal");
+document.getElementById("novo").onclick = () => { modal.classList.add("open"); modal.querySelector("input").focus(); };
+document.getElementById("cancel").onclick = () => modal.classList.remove("open");
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  clientes.unshift({ nome: f.get("nome"), plano: f.get("plano"), desde: "hoje", st: "ok" });
+  e.target.reset(); modal.classList.remove("open"); renderCli(); kpis();
+  toast(`👤 <b>${clientes[0].nome}</b> cadastrado. Boas-vindas enviadas no WhatsApp.`);
+});
+kpis(); renderCli(); renderCob(); renderAgenda(); chart();
+</script>
+</body>
+</html>
