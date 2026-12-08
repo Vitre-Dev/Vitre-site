@@ -331,3 +331,15 @@ section.cta-sec{padding-top:150px}
 .qz-note{display:block;color:var(--muted);margin-top:14px;font-size:.85rem}
 .quiz.done .qz-top{display:none}.quiz.done .qz-bar{display:none}
 @media (max-width:520px){.quiz{padding:20px}.qz-q{font-size:1.12rem}}
+
+/* Destaque do Kit de Lançamento na página inicial */
+#kit-destaque{padding:0 0 10px}
+.kit-banner{display:flex;align-items:center;gap:24px;border:1px solid transparent;border-radius:var(--radius);padding:24px 28px;background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--grad) border-box;box-shadow:0 0 50px -18px rgba(236,72,153,.55);transition:.3s}
+.kit-banner:hover{transform:translateY(-4px);box-shadow:0 0 60px -12px rgba(168,85,247,.6)}
+.kb-new{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--pink);font-family:'Orbitron',sans-serif;font-size:.72rem;letter-spacing:3px;border:1px solid rgba(236,72,153,.45);background:rgba(236,72,153,.1);padding:7px 12px;border-radius:999px}
+.kb-new .dot{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.kb-txt{flex:1}
+.kb-txt h3{font-size:1.3rem;margin-bottom:4px}
+.kb-txt p{color:var(--muted);font-size:.97rem}
+.kit-banner .btn{flex:none}
+@media (max-width:800px){.kit-banner{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}}
