@@ -49,6 +49,8 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 .gauge i{border-radius:1px;background:var(--ln)}
 .gauge i.f{background:var(--b-azul)}
 .gauge i.n{background:var(--sig);animation:pulse 1.2s ease-out}
+.gauge.mes{grid-template-columns:repeat(31,1fr);gap:3px;height:14px}
+.gauge.mes i{border-radius:2px}
 @keyframes pulse{from{transform:scaleY(1.8);background:#9cc6ff}}
 .gmeta{display:flex;justify-content:space-between;margin-top:10px;font-size:13.5px;color:var(--mu)}
 .gmeta b{color:var(--tx);font-weight:600}
@@ -62,11 +64,6 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 .next .d b{font-weight:600;display:block}.next .d small{color:var(--mu);font-size:13px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;font-weight:600;font-size:15px;background:var(--sig);color:#06101F;transition:background .2s}
 .cta.done{background:rgba(56,214,155,.12);color:var(--ok)}
-.plan{list-style:none;padding:4px 16px 8px;border-top:1px solid var(--ln)}
-.plan li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--ln);font-size:14px}
-.plan li:last-child{border:0}
-.plan li span{color:var(--mu);font-size:13px}
-.plan li small{display:block;color:var(--mu);font-size:12.5px;margin-top:1px}
 
 /* listas */
 .list{border-top:1px solid var(--ln)}
@@ -156,8 +153,8 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
  <section class="hero">
   <div class="who"><div><h1>Lucas Andrade</h1><small>Faixa azul, 2 graus. Treina 3 vezes por semana.</small></div></div>
   <div class="belt" aria-label="Faixa azul com 2 graus"><div class="tip"><i class="on"></i><i class="on"></i><i id="g3"></i><i></i></div></div>
-  <div class="gauge" id="gauge" aria-hidden="true"></div>
-  <div class="gmeta"><span><b id="gN">38</b> de 50 aulas até o 3º grau</span><span id="gEta">previsão: fevereiro</span></div>
+  <div class="gauge mes" id="gauge" aria-hidden="true"></div>
+  <div class="gmeta"><span><b id="gN">3</b> treinos em dezembro</span><span id="gEta">cada quadrado é um dia</span></div>
  </section>
 
  <section class="next">
@@ -166,12 +163,6 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
    <div class="d"><b>Jiu-jitsu adulto</b><small>Prof. Rafael Costa, tatame 1. Seu lugar está reservado.</small></div>
   </div>
   <button class="cta" id="ckBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Marcar presença</button>
-  <ul class="plan">
-   <li><span>19:00</span><div>Aquecimento<small>Fuga de quadril, rolamento e ponte</small></div></li>
-   <li><span>19:10</span><div>Raspagem de gancho<small>Saindo da guarda borboleta, com finalização no armlock</small></div></li>
-   <li><span>19:35</span><div>Drill em dupla<small>Raspa e passa, troca a cada 2 minutos</small></div></li>
-   <li><span>19:50</span><div>Rola<small>5 rounds de 4 minutos</small></div></li>
-  </ul>
  </section>
 
  <h2>Grade da semana <span>toque pra reservar</span></h2>
@@ -204,7 +195,7 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
  <h2>Agora na academia</h2>
  <div class="list feed" id="feed"></div>
 
- <h2>Prontos para graduar <span>completaram as aulas</span></h2>
+ <h2>Prontos para graduar <span>só a academia vê</span></h2>
  <div class="list" id="grad"></div>
 
  <h2>Sumiram do tatame <span>10 dias ou mais</span></h2>
@@ -222,9 +213,10 @@ var R=function(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3
 var X='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var CHK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var BELT={branca:'--b-branca',cinza:'--b-cinza',amarela:'--b-amarela',azul:'--b-azul',roxa:'--b-roxa',marrom:'--b-marrom',preta:'--b-preta'};
-var st={ck:false,pago:false,rec:27920,atr:7,atrV:1329.30,ckN:57,aulas:38};
+var st={ck:false,pago:false,rec:27920,atr:7,atrV:1329.30,ckN:57,aulas:3};
 
-function gauge(nw){var h='';for(var i=0;i<50;i++)h+='<i class="'+(i<st.aulas?(nw&&i===st.aulas-1?'n':'f'):'')+'"></i>';$('gauge').innerHTML=h;$('gN').textContent=st.aulas}
+var DIAS=[1,3,5];
+function gauge(nw){var h='';for(var i=1;i<=31;i++)h+='<i class="'+(DIAS.indexOf(i)>=0?(nw&&i===DIAS[DIAS.length-1]?'n':'f'):'')+'"></i>';$('gauge').innerHTML=h;$('gN').textContent=DIAS.length}
 
 var A=[{n:'Jiu-jitsu adulto',d:'Hoje',h:'19:00',v:6,t:30},{n:'Muay thai',d:'Hoje',h:'20:00',v:0,t:24},{n:'No-gi',d:'Amanhã',h:'20:00',v:9,t:25},{n:'Boxe',d:'Quinta',h:'07:00',v:7,t:16},{n:'Open mat',d:'Sábado',h:'10:00',v:20,t:40}];
 var res={0:1};
@@ -238,9 +230,9 @@ $('ckBtn').onclick=function(){if(st.ck)return;
  abre('<h3>Marcar presença<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Aponte a câmera para o código na parede do tatame 1.</p><div class="scan" id="scan"><div class="code"></div><div class="line"></div><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><p style="text-align:center" id="scTx">Procurando o código…</p>');
  setTimeout(presenca,1700)};
 function presenca(){if(st.ck)return;st.ck=true;st.ckN++;st.aulas++;
- var s=$('scan');if(s){s.classList.add('ok');$('scTx').innerHTML='<b style="color:var(--tx)">Presença confirmada às 18:56.</b><br>Mais uma aula contando para o 3º grau.'}
+ var s=$('scan');if(s){s.classList.add('ok');$('scTx').innerHTML='<b style="color:var(--tx)">Presença confirmada às 18:56.</b><br>Bom treino! Esse é o seu 4º treino em dezembro.'}
  var b=$('ckBtn');b.className='cta done';b.innerHTML=CHK+'Presença confirmada às 18:56';
- gauge(true);$('gEta').textContent='faltam '+(50-st.aulas)+' aulas';
+ DIAS.push(8);gauge(true);
  FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Entrou no jiu-jitsu das 19:00',k:'18:56',nw:1});painel()}
 
 $('payBtn').onclick=function(){if(st.pago)return;
@@ -256,7 +248,7 @@ function shop(){$('shop').innerHTML=S.map(function(s,i){return '<div class="r"><
 function separa(i){sep[i]=1;var s=S[i];s.q--;shop();st.rec+=s.p;FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Separou: '+s.n,k:'+ '+R(s.p).slice(3),ok:1,nw:1});painel()}
 
 var FEED=[{n:'Ana Paula Ribeiro',b:'roxa',p:'Entrou no jiu-jitsu das 19:00',k:'18:52'},{n:'Diego Martins',b:'branca',p:'Entrou no jiu-jitsu das 19:00',k:'18:50'},{n:'Theo, 9 anos',b:'cinza',p:'Saiu do kids. Responsável avisado.',k:'18:30'},{n:'Carla Souza',b:'marrom',p:'Pagou a mensalidade com Pix',k:'+ 189,90',ok:1}];
-var G=[{n:'Diego Martins',b:'branca',d:'Branca, 4º grau',a:52},{n:'Ana Paula Ribeiro',b:'roxa',d:'Roxa, 1º grau',a:61},{n:'Theo, 9 anos',b:'cinza',d:'Faixa amarela',a:48,kid:1}];
+var G=[{n:'Diego Martins',b:'branca',d:'Branca, 4º grau',a:52},{n:'Ana Paula Ribeiro',b:'roxa',d:'Roxa, 1º grau',a:61},{n:'Theo, 9 anos',b:'cinza',d:'Amarela e branca',a:48,kid:1}];
 var RS=[{n:'Bruno Lima',b:'branca',d:'15 dias sem treinar. Muay thai.'},{n:'Juliana Freitas',b:'azul',d:'12 dias sem treinar. Jiu-jitsu.'},{n:'Marcos Vieira',b:'branca',d:'11 dias sem treinar. Boxe.'}];
 function chip(n,b){return '<span class="chip">'+n[0]+'<em style="background:var('+BELT[b]+')"></em></span>'}
 function tatame(){if(!$('aulasP'))return;
