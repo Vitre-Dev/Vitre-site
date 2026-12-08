@@ -61,6 +61,22 @@
 .combo b{display:block;font-size:1.05rem;margin-bottom:4px}
 .combo span{color:var(--muted);font-size:.9rem}
 .combo-note{text-align:center;color:var(--muted);max-width:720px;margin:26px auto 0}
+/* planos */
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.plans2 .plan{padding-top:34px}
+.plans2 .plan h3{font-size:1.4rem}
+.plans2 .plan ul{margin:16px 0 0}
+.plan-kind{font-family:'Orbitron',sans-serif;font-size:.68rem;letter-spacing:3px;color:var(--violet);display:block;margin-bottom:8px}
+.plan-for{color:var(--muted);font-size:.95rem;margin-top:2px}
+.plan.monthly{border-color:rgba(34,211,238,.45);box-shadow:0 0 50px -20px rgba(34,211,238,.5)}
+.badge-m{background:linear-gradient(90deg,var(--cyan),#0ea5e9)}
+.plans-tip{text-align:center;color:var(--muted);max-width:760px;margin:26px auto 0}
+.plans-tip b{color:var(--ink)}
+.inv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.inv-row .card{padding:22px}
+.inv-row h4{font-size:1rem;margin-bottom:6px}
+.inv-row p{color:var(--muted);font-size:.93rem}
+@media (max-width:900px){.plans2,.inv-row{grid-template-columns:1fr}.plans2{gap:30px}}
 /* investimento */
 .inv{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
 .inv .plan h3{font-size:1.4rem}
@@ -112,7 +128,7 @@
         <div class="pills">
           <span class="pill"><b>Entrega única</b>, sem mensalidade</span>
           <span class="pill"><b>Prévia</b> antes de publicar</span>
-          <span class="pill">Ideal pra <b>empresa nova</b></span>
+          <a class="pill" href="#mensal">Ou deixe com a gente: <b>plano mensal</b> →</a>
         </div>
       </div>
       <div class="ig-wrap" aria-hidden="true">
@@ -221,14 +237,16 @@
   <section id="investimento">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="kicker">INVESTIMENTO</span>
-        <h2>Pagamento único. Sem mensalidade.</h2>
-        <p>Você vê a prévia do perfil e recebe tudo por escrito antes de começar. Se não fizer sentido, tudo bem.</p>
+        <span class="kicker">PLANOS</span>
+        <h2>Monte o perfil uma vez ou deixe com a gente todo mês</h2>
+        <p>Você vê a prévia e recebe tudo por escrito antes de começar. Se não fizer sentido, tudo bem.</p>
       </div>
-      <div class="inv">
+      <div class="plans2">
         <div class="card plan featured reveal">
           <span class="badge">NOVIDADE</span>
+          <span class="plan-kind">PAGAMENTO ÚNICO</span>
           <h3>Kit de Lançamento no Instagram</h3>
+          <p class="plan-for">Pra quem quer o perfil pronto e vai postar sozinho.</p>
           <ul>
             <li>Perfil, bio e 4 destaques prontos</li>
             <li>9 posts de lançamento com arte e legenda</li>
@@ -242,11 +260,30 @@
             <a class="btn btn-line" href="propostas/kit-lancamento.pdf" target="_blank" rel="noopener">Baixar a proposta</a>
           </div>
         </div>
-        <div class="inv-side">
-          <div class="card reveal"><h4>💸 Pix ou cartão</h4><p>5% de desconto no Pix ou até 3x no cartão.</p></div>
-          <div class="card reveal"><h4>🧩 Combina com o resto</h4><p>Fechando junto com site, app ou sistema, o kit sai com desconto.</p></div>
-          <div class="card reveal"><h4>📌 Fora do kit</h4><p>Anúncios pagos, sessão de fotos profissional e gestão mensal do perfil. Se quiser continuar com a gente, combinamos um acompanhamento à parte.</p></div>
+        <div class="card plan monthly reveal" id="mensal">
+          <span class="badge badge-m">MENSAL</span>
+          <span class="plan-kind">TODO MÊS · SEM FIDELIDADE</span>
+          <h3>Instagram em Dia</h3>
+          <p class="plan-for">Pra quem não tem tempo: a Vitre cuida do perfil da sua empresa todo mês.</p>
+          <ul>
+            <li>12 posts por mês com arte e legenda (3 por semana)</li>
+            <li>Stories toda semana mostrando o dia a dia</li>
+            <li>2 Reels por mês: a gente roteiriza e edita, você só grava</li>
+            <li>Calendário do mês pra você aprovar antes de postar</li>
+            <li>Bio, destaques e link da bio sempre atualizados</li>
+            <li>Relatório mensal: alcance, seguidores e o que deu mais resultado</li>
+            <li><b>Cancela quando quiser, sem multa</b></li>
+          </ul>
+          <div class="inv-actions">
+            <a class="btn btn-glow wa-link" data-msg="Olá, Vitre! 👋 Quero saber do plano mensal *Instagram em Dia* pra cuidar do Instagram da minha empresa.&#10;Meu negócio é: &#10;Meu @ no Instagram é: " href="#">Quero o plano mensal</a>
+          </div>
         </div>
+      </div>
+      <p class="plans-tip reveal">💡 <b>Começando do zero?</b> O caminho mais comum é o Kit pra deixar o perfil pronto e depois o Instagram em Dia pra ele não parar mais.</p>
+      <div class="inv-row">
+        <div class="card reveal"><h4>💸 Pix ou cartão</h4><p>No kit, 5% de desconto no Pix ou até 3x no cartão. O mensal é cobrado todo mês, por Pix ou cartão.</p></div>
+        <div class="card reveal"><h4>🧩 Combina com o resto</h4><p>Fechando junto com site, app ou sistema, o kit sai com desconto.</p></div>
+        <div class="card reveal"><h4>📌 Fora dos planos</h4><p>Anúncios pagos e sessão de fotos profissional. Se precisar, a gente indica ou combina à parte.</p></div>
       </div>
     </div>
   </section>
