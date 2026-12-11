@@ -131,6 +131,31 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 .wa .hd small{display:block;color:#8696a0;font-size:12px}
 .msg{background:#005C4B;border-radius:10px 2px 10px 10px;padding:9px 11px;margin:10px 0 2px auto;max-width:90%;font-size:14px;white-space:pre-wrap}
 .msg.in{background:#202C33;border-radius:2px 10px 10px 10px;margin-left:0}
+/* abas do painel */
+.pnav{display:flex;gap:6px;margin:-6px 0 18px;overflow-x:auto}
+.pnav button{flex:1;min-height:40px;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--mu);border:1px solid var(--ln);background:var(--s1);white-space:nowrap}
+.pnav button.on{color:var(--tx);border-color:var(--sig);background:rgba(76,155,255,.1)}
+.h2b{display:flex;justify-content:space-between;align-items:center;margin:30px 0 12px}
+.h2b h2{margin:0}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:12px;background:var(--sig);color:#06101F;font-weight:600;font-size:15px}
+.srch{width:100%;margin:14px 0 4px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln2);background:var(--s1);color:var(--tx);font:inherit;font-size:16px}
+.srch::placeholder{color:var(--mu2)}
+.filt{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto}
+.filt button{padding:7px 12px;border-radius:99px;border:1px solid var(--ln);font-size:13px;color:var(--mu);white-space:nowrap}
+.filt button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.fld{display:block;margin-top:12px}
+.fld span{display:block;font-size:12.5px;color:var(--mu);margin-bottom:5px}
+.fld input,.fld select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resp{margin-top:14px;padding:12px 14px 14px;border-radius:12px;border:1px solid var(--ln2);background:rgba(245,184,75,.06)}
+.resp>small{color:var(--warn);font-size:12.5px}
+.err{color:var(--al);font-size:13px;margin-top:10px;min-height:1px}
+.finb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:12px 0 8px;background:var(--ln)}
+.finb i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mu)}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.acts{display:flex;gap:6px;flex:none}
 .foot{margin-top:40px;color:var(--mu2);font-size:12.5px;text-align:center}
 .foot a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -177,9 +202,15 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 
 <!-- ========== PAINEL ========== -->
 <main id="painel" class="hide">
+ <nav class="pnav" id="pnav">
+  <button class="on" data-p="pIni">Início</button>
+  <button data-p="pAlu">Alunos</button>
+  <button data-p="pFin">Financeiro</button>
+ </nav>
+ <section id="pIni">
  <div class="kpi">
   <div><small>Recebido em dezembro</small><b id="kRec">R$ 27.920</b><svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline id="spk" fill="none" stroke="#4C9BFF" stroke-width="1.6" points="0,22 12,21 24,19 36,19 48,16 60,14 72,13 84,10 96,9 108,7 120,6"/></svg></div>
-  <div><small>Alunos ativos</small><b>184</b><span class="up">+11 este mês</span></div>
+  <div><small>Alunos ativos</small><b id="kAt">184</b><span class="up" id="kAtS">+11 este mês</span></div>
   <div><small>Presenças hoje</small><b id="kCk">57</b><span>em 5 aulas</span></div>
   <div><small>Mensalidades em atraso</small><b id="kAtr">7</b><span class="dn" id="kAtrS">R$ 1.329,30</span></div>
  </div>
@@ -192,7 +223,7 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
  <h2>Tatame hoje <span>cada quadrado é um lugar</span></h2>
  <div id="aulasP"></div>
 
- <h2>Agora na academia</h2>
+ <div class="h2b"><h2>Agora na academia</h2><button class="btn" id="ckManBtn">Marcar presença</button></div>
  <div class="list feed" id="feed"></div>
 
  <h2>Prontos para graduar <span>só a academia vê</span></h2>
@@ -200,6 +231,31 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 
  <h2>Sumiram do tatame <span>10 dias ou mais</span></h2>
  <div class="list" id="risco"></div>
+ </section>
+
+ <section id="pAlu" class="hide">
+  <button class="add" id="novoBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Cadastrar aluno</button>
+  <input class="srch" id="busca" type="search" placeholder="Buscar por nome ou WhatsApp" aria-label="Buscar aluno">
+  <div class="filt" id="fAlu"></div>
+  <div class="list" id="alunos"></div>
+  <p class="foot" style="margin-top:14px">Tem os alunos numa planilha? Dá pra importar todos de uma vez, ou a gente importa pra você.</p>
+ </section>
+
+ <section id="pFin" class="hide">
+  <div class="kpi">
+   <div><small>Recebido em dezembro</small><b id="fRec">R$ 27.920</b><span id="fRecS"></span></div>
+   <div><small>A receber</small><b id="fAv">R$ 5.690</b><span>vence até 31/12</span></div>
+   <div><small>Em atraso</small><b id="fAt">R$ 1.329</b><span class="dn" id="fAtS">7 alunos</span></div>
+   <div><small>Previsto no mês</small><b>R$ 34.940</b><span>184 alunos</span></div>
+  </div>
+  <div class="finb" id="finb"></div>
+  <div class="leg"><span><i style="background:var(--ok)"></i>Recebido</span><span><i style="background:var(--sig)"></i>A receber</span><span><i style="background:var(--al)"></i>Em atraso</span></div>
+  <h2>Mensalidades de dezembro <span>Pix, cartão ou dinheiro</span></h2>
+  <div class="filt" id="fFin"></div>
+  <div class="list" id="mens"></div>
+  <h2>Planos <span id="nPl"></span></h2>
+  <div class="list" id="planos"></div>
+ </section>
 </main>
 
 <p class="foot">Prévia feita pela <a href="https://vitre-midia.vitre.workers.dev/contato">Vitre</a>, estúdio de sites, apps, sistemas, automações e integrações de Brasília.</p>
@@ -213,7 +269,7 @@ var R=function(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3
 var X='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var CHK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var BELT={branca:'--b-branca',cinza:'--b-cinza',amarela:'--b-amarela',azul:'--b-azul',roxa:'--b-roxa',marrom:'--b-marrom',preta:'--b-preta'};
-var st={ck:false,pago:false,rec:27920,atr:7,atrV:1329.30,ckN:57,aulas:3};
+var st={ck:false,pago:false,rec:27920,atr:7,atrV:1329.30,ckN:57,aulas:3,ativos:184};
 
 var DIAS=[1,3,5];
 function gauge(nw){var h='';for(var i=1;i<=31;i++)h+='<i class="'+(DIAS.indexOf(i)>=0?(nw&&i===DIAS[DIAS.length-1]?'n':'f'):'')+'"></i>';$('gauge').innerHTML=h;$('gN').textContent=DIAS.length}
@@ -237,7 +293,7 @@ function presenca(){if(st.ck)return;st.ck=true;st.ckN++;st.aulas++;
 
 $('payBtn').onclick=function(){if(st.pago)return;
  abre('<h3>Pagar mensalidade<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Plano 3x por semana, dezembro.</p><div class="pix"><b>Pix de R$ 189,90</b>Código copia e cola gerado com a chave da academia, no valor exato da mensalidade.</div><button class="cta" style="margin-top:14px;border-radius:12px" onclick="pagar()">Copiar código e pagar</button>')};
-function pagar(){st.pago=true;st.rec+=189.9;
+function pagar(){st.pago=true;st.rec+=189.9;MS[7].s='pg';MS[7].d='Pix, hoje';
  $('payBtn').outerHTML='<span class="tag ok">Pago</span>';$('payTx').textContent='Pago hoje. Recibo enviado no WhatsApp.';
  FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Pagou a mensalidade com Pix',k:'+ 189,90',ok:1,nw:1});painel();
  $('sheet').innerHTML='<h3>Pagamento confirmado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>O Pix caiu na conta da academia e o recibo foi para o seu WhatsApp.</p><div class="note">No painel da academia, a mensalidade já aparece como paga.</div>'}
@@ -255,7 +311,7 @@ function tatame(){if(!$('aulasP'))return;
  var T=[{n:'Jiu-jitsu kids',d:'17:00 com Prof. Camila',o:20,t:20},{n:'Jiu-jitsu adulto',d:'19:00 com Prof. Rafael',o:A[0].t-A[0].v+(res[0]?1:0),t:30,me:res[0]},{n:'Muay thai',d:'20:00 com Prof. Jonas',o:24,t:24}];
  $('aulasP').innerHTML=T.map(function(a){var f=a.o>=a.t,g='';for(var i=0;i<a.t;i++)g+='<i class="'+(i<a.o?(a.me&&i===a.o-1?'me':'f'):'')+'"></i>';
   return '<div class="cls"><div class="h"><div><b>'+a.n+'</b><small>'+a.d+'</small></div><span class="tag '+(f?'al':'')+'">'+a.o+' de '+a.t+(f?', lotado':'')+'</span></div><div class="mat'+(f?' full':'')+'">'+g+'</div></div>'}).join('')}
-function painel(){
+function painel(){financeiro();
  $('kCk').textContent=st.ckN;$('kRec').textContent=R(st.rec).replace(/,\d\d$/,'');
  $('kAtr').textContent=st.atr;$('kAtrS').textContent=st.atr?R(st.atrV):'nenhuma';
  $('feed').innerHTML=FEED.slice(0,6).map(function(f){return '<div class="r'+(f.nw?' nw':'')+'">'+chip(f.n,f.b)+'<div class="m"><b>'+f.n+'</b><small>'+f.p+'</small></div><span class="tag'+(f.ok?' ok':'')+'">'+f.k+'</span></div>'}).join('');
@@ -268,10 +324,95 @@ function gradua(i){var g=G[i];g.ok=1;painel();var nome=g.n.split(/[ ,]/)[0];
  abre('<h3>Graduação registrada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+(g.kid?'O Theo e o responsável recebem':g.n.split(' ')[0]+' recebe')+' a mensagem e o certificado no app.</p>'+wa('<div class="msg">Oss, '+nome+'! Parabéns, agora é '+g.d.toLowerCase()+'. O certificado já está no app.</div><div class="msg in">Oss! Valeu demais, professor</div>'))}
 function chama(i){var r=RS[i];r.m=1;painel();
  abre('<h3>Mensagem enviada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Sai do WhatsApp da academia com o nome do aluno.</p>'+wa('<div class="msg">Oss, '+r.n.split(' ')[0]+'! Sentimos sua falta no tatame. Tá tudo bem? Quinta tem aula às 7h, quer que eu reserve seu lugar?</div><div class="msg in">Machuquei o joelho, mas já tô melhor. Reserva sim</div>'))}
-$('cobrarBtn').onclick=function(){var q=st.atr;st.rec+=189.9*3;st.atr=4;st.atrV=1329.30-189.9*3;
+$('cobrarBtn').onclick=function(){var q=st.atr,n=0;MS.forEach(function(m){if(m.s==='at'){if(n<3){m.s='pg';m.d='Pix, hoje';st.rec+=m.v;n++}else m.d='cobrado hoje'}});financeiro();
  $('spk').setAttribute('points','0,22 12,21 24,19 36,19 48,16 60,14 72,13 84,10 96,9 108,7 120,3');painel();
  var d=$('debt');d.className='debt okd';d.innerHTML='<p><b>Cobrança enviada para '+q+' alunos.</b> 3 já pagaram com Pix. Os outros recebem um lembrete amanhã às 9h.</p>';
  abre('<h3>Cobrança enviada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Cada aluno recebe a própria cobrança. Ninguém precisou digitar nada.</p>'+wa('<div class="msg">Oi, Fernanda! A mensalidade de dezembro do Theo (jiu-jitsu kids, R$ 169,90) venceu dia 5. Segue o Pix copia e cola.\n\nQualquer dúvida, é só responder aqui.</div><div class="msg in">Nossa, esqueci! Pago agora</div>')+'<div class="note">Quando o Pix cai, o painel dá baixa sozinho e manda o recibo.</div>')};
+
+/* ===== alunos ===== */
+var PL=[{n:'Jiu-jitsu 3x por semana',v:189.9},{n:'Jiu-jitsu livre',v:209.9},{n:'Muay thai 2x por semana',v:159.9},{n:'Kids 2x por semana',v:169.9},{n:'Combo jiu-jitsu + muay thai',v:249.9}];
+var FX={'Jiu-jitsu':['Branca','Azul','Roxa','Marrom','Preta'],'Jiu-jitsu kids':['Branca','Cinza e branca','Cinza','Cinza e preta','Amarela e branca','Amarela','Amarela e preta','Laranja e branca','Laranja','Laranja e preta','Verde e branca','Verde','Verde e preta'],'Muay thai':['Sem graduação','Prajied branco','Prajied amarelo'],'Boxe':['Sem graduação']};
+var BC={Branca:'branca',Azul:'azul',Roxa:'roxa',Marrom:'marrom',Preta:'preta',Cinza:'cinza','Cinza e branca':'cinza','Cinza e preta':'cinza',Amarela:'amarela','Amarela e branca':'amarela','Amarela e preta':'amarela'};
+var AL=[{n:'Lucas Andrade',w:'(61) 99812-4410',m:'Jiu-jitsu',f:'Azul',g:2,p:0,s:'ok'},{n:'Ana Paula Ribeiro',w:'(61) 98134-2207',m:'Jiu-jitsu',f:'Roxa',g:0,p:1,s:'ok'},{n:'Diego Martins',w:'(61) 99640-1188',m:'Jiu-jitsu',f:'Branca',g:3,p:0,s:'ok'},{n:'Theo, 9 anos',w:'resp. Fernanda (61) 99277-0391',m:'Jiu-jitsu kids',f:'Amarela e branca',g:0,p:3,s:'at',kid:1},{n:'Carla Souza',w:'(61) 98520-6634',m:'Jiu-jitsu',f:'Marrom',g:1,p:0,s:'ok'},{n:'Bruno Lima',w:'(61) 99105-7720',m:'Muay thai',f:'Sem graduação',g:0,p:2,s:'at'},{n:'Juliana Freitas',w:'(61) 98877-3015',m:'Jiu-jitsu',f:'Azul',g:1,p:0,s:'ok'},{n:'Marcos Vieira',w:'(61) 99433-8862',m:'Boxe',f:'Sem graduação',g:0,p:1,s:'at'}];
+var fa='todos';
+var SA={ok:['Em dia','ok'],at:['Atrasada','al'],nv:['Convite enviado','']};
+function alunos(){var q=($('busca').value||'').toLowerCase();
+ var F=[['todos','Todos'],['at','Mensalidade atrasada'],['kids','Kids'],['nv','Novos']];
+ $('fAlu').innerHTML=F.map(function(f){return '<button class="'+(fa===f[0]?'on':'')+'" onclick="fa=\''+f[0]+'\';alunos()">'+f[1]+'</button>'}).join('');
+ var L=AL.filter(function(a){return (!q||(a.n+a.w).toLowerCase().indexOf(q)>=0)&&(fa==='todos'||(fa==='kids'?a.kid:a.s===fa))});
+ $('alunos').innerHTML=L.length?L.map(function(a){var i=AL.indexOf(a);return '<div class="r">'+chip(a.n,BC[a.f]||'branca')+'<div class="m"><b>'+esc(a.n)+'</b><small>'+esc(a.m+', '+a.f.toLowerCase()+(a.g?', '+a.g+'º grau':'')+'. '+PL[a.p].n)+'</small></div><span class="tag '+SA[a.s][1]+'">'+SA[a.s][0]+'</span></div>'}).join(''):'<p class="foot" style="margin:18px 0">Nenhum aluno encontrado.</p>'}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+$('busca').oninput=alunos;
+function faixas(){var m=$('cMod').value,o=FX[m];$('cFx').innerHTML=o.map(function(f){return '<option>'+f+'</option>'}).join('');$('cGrWrap').classList.toggle('hide',o.length<2&&m!=='Jiu-jitsu');
+ var pl=m==='Jiu-jitsu kids'?3:m==='Muay thai'?2:0;$('cPl').value=pl}
+function idade(){var v=$('cNasc').value;if(!v)return 99;var d=new Date(v+'T12:00:00'),h=new Date(),a=h.getFullYear()-d.getFullYear();if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate()))a--;return a}
+function menor(){var k=idade()<18;$('cResp').classList.toggle('hide',!k);if(k&&$('cMod').value==='Jiu-jitsu'){$('cMod').value='Jiu-jitsu kids';faixas()}}
+$('novoBtn').onclick=function(){
+ abre('<h3>Cadastrar aluno<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>O aluno recebe no WhatsApp o convite pra entrar no app. Não precisa de senha.</p>'+
+ '<form id="fCad" novalidate>'+
+ '<label class="fld"><span>Nome completo</span><input id="cNome" autocomplete="off" required></label>'+
+ '<div class="two"><label class="fld"><span>WhatsApp</span><input id="cWa" inputmode="tel" placeholder="(61) 9 0000-0000"></label><label class="fld"><span>Nascimento</span><input id="cNasc" type="date"></label></div>'+
+ '<div class="resp hide" id="cResp"><small>Menor de 18: o convite e as cobranças vão para o responsável.</small><label class="fld"><span>Nome do responsável</span><input id="cRn"></label><label class="fld"><span>WhatsApp do responsável</span><input id="cRw" inputmode="tel"></label></div>'+
+ '<label class="fld"><span>Modalidade</span><select id="cMod">'+Object.keys(FX).map(function(m){return '<option>'+m+'</option>'}).join('')+'</select></label>'+
+ '<div class="two"><label class="fld"><span>Faixa atual</span><select id="cFx"></select></label><label class="fld" id="cGrWrap"><span>Graus</span><select id="cGr"><option value="0">Nenhum</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>'+
+ '<div class="two"><label class="fld"><span>Plano</span><select id="cPl">'+PL.map(function(p,i){return '<option value="'+i+'">'+p.n+' · '+R(p.v)+'</option>'}).join('')+'</select></label><label class="fld"><span>Vencimento</span><select id="cVc"><option>Dia 5</option><option selected>Dia 10</option><option>Dia 15</option><option>Dia 20</option></select></label></div>'+
+ '<p class="err" id="cErr"></p><button class="cta" style="margin-top:10px;border-radius:12px" type="submit">Cadastrar e enviar convite</button></form>');
+ faixas();$('cMod').onchange=faixas;$('cNasc').onchange=menor;
+ $('fCad').onsubmit=function(e){e.preventDefault();cadastra()};setTimeout(function(){$('cNome').focus()},250)};
+function cadastra(){var n=$('cNome').value.trim(),w=$('cWa').value.trim(),k=idade()<18,rn=k?$('cRn').value.trim():'',rw=k?$('cRw').value.trim():'';
+ var dig=function(t){return t.replace(/\D/g,'').length};
+ if(n.split(' ').filter(Boolean).length<2){$('cErr').textContent='Escreva nome e sobrenome.';$('cNome').focus();return}
+ if(k&&(!rn||dig(rw)<10)){$('cErr').textContent='Falta o nome e o WhatsApp do responsável.';$('cRn').focus();return}
+ if(!k&&dig(w)<10){$('cErr').textContent='Confira o WhatsApp, com DDD.';$('cWa').focus();return}
+ var m=$('cMod').value,f=$('cFx').value,g=+$('cGr').value,p=+$('cPl').value,pn=n.split(' ')[0];
+ var nome=k?n.split(' ')[0]+', '+idade()+' anos':n;
+ AL.unshift({n:nome,w:k?'resp. '+rn.split(' ')[0]+' '+rw:w,m:m,f:f,g:g,p:p,s:'nv',kid:k});
+ st.ativos++;$('kAt').textContent=st.ativos;$('kAtS').textContent='+'+(st.ativos-173)+' este mês';fa='todos';$('busca').value='';alunos();
+ var para=k?rn.split(' ')[0]:pn;
+ $('sheet').innerHTML='<h3>Aluno cadastrado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+esc(n)+' já está na lista. O convite saiu pelo WhatsApp da academia.</p>'+
+ wa('<div class="msg">Oi, '+esc(para)+'! '+(k?'O cadastro do '+esc(pn)+' na ':'Seu cadastro na ')+esc($('nm').textContent)+' está pronto. Entra pelo link pra '+(k?'acompanhar os treinos e a mensalidade dele':'reservar aulas, marcar presença e pagar a mensalidade')+':\nsuaacademia.app/entrar</div>')+
+ '<div class="note">Plano '+esc(PL[p].n)+', '+R(PL[p].v)+' por mês, vencimento '+$('cVc').value.toLowerCase()+'. A primeira cobrança já entra no financeiro.</div>'}
+
+/* ===== presença marcada pela academia ===== */
+var MAN=[{n:'Rafael Nunes',b:'azul'},{n:'Juliana Freitas',b:'azul'},{n:'Pedro Henrique Sá',b:'branca'},{n:'Camila Rocha',b:'roxa'},{n:'Gustavo Prado',b:'branca'}];
+$('ckManBtn').onclick=function(){
+ abre('<h3>Marcar presença<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Jiu-jitsu adulto, 19:00. Pra quem chegou sem celular, a recepção ou o professor marca pelo nome. O aluno também pode marcar sozinho pelo QR do tatame.</p><input class="srch" id="mBusca" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno"><div class="list" id="mList"></div>');
+ $('mBusca').oninput=manList;manList()};
+function manList(){var q=($('mBusca').value||'').toLowerCase();
+ $('mList').innerHTML=MAN.filter(function(a){return a.n.toLowerCase().indexOf(q)>=0}).map(function(a){var i=MAN.indexOf(a);return '<div class="r">'+chip(a.n,a.b)+'<div class="m"><b>'+a.n+'</b><small>'+(a.ok?'Marcado às '+a.ok:'Reservou a aula das 19:00')+'</small></div>'+(a.ok?'<span class="tag ok">Presente</span>':'<button class="btn p" onclick="marca('+i+')">Marcar</button>')+'</div>'}).join('')}
+function marca(i){var a=MAN[i],h='18:5'+(4+i%5);a.ok=h;st.ckN++;
+ FEED.unshift({n:a.n,b:a.b,p:'Presença marcada pela recepção. Jiu-jitsu 19:00',k:h,nw:1});A[0].v=Math.max(0,A[0].v-1);aulas();painel();manList()}
+
+/* ===== financeiro ===== */
+var MS=[{n:'Theo, 9 anos',p:'Kids 2x por semana',v:169.9,s:'at',d:'venceu 05/12',resp:'Fernanda'},{n:'Bruno Lima',p:'Muay thai 2x',v:189.9,s:'at',d:'venceu 05/12'},{n:'Marcos Vieira',p:'Boxe',v:189.9,s:'at',d:'venceu 05/12'},{n:'Patrícia Gomes',p:'Jiu-jitsu 3x',v:189.9,s:'at',d:'venceu 05/12'},{n:'Henrique Alves',p:'Jiu-jitsu 3x',v:189.9,s:'at',d:'venceu 05/12'},{n:'Sofia Mendes',p:'Jiu-jitsu 3x',v:189.9,s:'at',d:'venceu 05/12'},{n:'Ricardo Teles',p:'Jiu-jitsu livre',v:209.9,s:'at',d:'venceu 05/12'},
+ {n:'Lucas Andrade',p:'Jiu-jitsu 3x',v:189.9,s:'av',d:'vence 10/12'},{n:'Juliana Freitas',p:'Jiu-jitsu 3x',v:189.9,s:'av',d:'vence 15/12'},{n:'Ana Paula Ribeiro',p:'Jiu-jitsu livre',v:209.9,s:'pg',d:'Pix, 03/12'},{n:'Carla Souza',p:'Jiu-jitsu 3x',v:189.9,s:'pg',d:'Pix, hoje'},{n:'Diego Martins',p:'Jiu-jitsu 3x',v:189.9,s:'pg',d:'cartão, 01/12'}];
+MS.forEach(function(m){if(m.s==='av')m.a0=1});var ff='at';
+var SF={at:['Atrasada','al'],av:['A vencer',''],pg:['Paga','ok']};
+function financeiro(){
+ var atr=MS.filter(function(m){return m.s==='at'});st.atr=atr.length;st.atrV=atr.reduce(function(a,m){return a+m.v},0);
+ var av=5690.7-MS.reduce(function(t,m){return t+(m.a0&&m.s==='pg'?m.v:0)},0);
+ $('fRec').textContent=R(st.rec).replace(/,\d\d$/,'');$('fAv').textContent=R(av).replace(/,\d\d$/,'');
+ $('fAt').textContent=R(st.atrV).replace(/,\d\d$/,'');$('fAtS').textContent=st.atr?st.atr+' aluno'+(st.atr>1?'s':''):'ninguém atrasado';
+ var tot=st.rec+av+st.atrV;$('fRecS').textContent=Math.round(st.rec/tot*100)+'% do previsto';
+ $('finb').innerHTML='<i style="width:'+(st.rec/tot*100)+'%;background:var(--ok)"></i><i style="width:'+(av/tot*100)+'%;background:var(--sig)"></i><i style="width:'+(st.atrV/tot*100)+'%;background:var(--al)"></i>';
+ var F=[['at','Atrasadas ('+st.atr+')'],['av','A vencer'],['pg','Pagas'],['todas','Todas']];
+ $('fFin').innerHTML=F.map(function(f){return '<button class="'+(ff===f[0]?'on':'')+'" onclick="ff=\''+f[0]+'\';financeiro()">'+f[1]+'</button>'}).join('');
+ var L=MS.filter(function(m){return ff==='todas'||m.s===ff});
+ $('mens').innerHTML=L.length?L.map(function(m){var i=MS.indexOf(m);return '<div class="r"><div class="m"><b>'+esc(m.n)+'</b><small>'+R(m.v)+' · '+m.p+' · '+m.d+'</small></div>'+
+  (m.s==='pg'?'<button class="btn" onclick="recibo('+i+')">Recibo</button>':'<div class="acts">'+(m.s==='at'?'<button class="btn" onclick="cobra1('+i+')">Cobrar</button>':'')+'<button class="btn" onclick="dinheiro('+i+')">Recebi</button></div>')+'</div>'}).join(''):'<p class="foot" style="margin:18px 0">Nenhuma mensalidade aqui.</p>';
+ $('nPl').textContent=PL.length+' planos';
+ $('planos').innerHTML=PL.map(function(p){return '<div class="r"><div class="m"><b>'+p.n+'</b><small>vencimento escolhido pelo aluno</small></div><span class="tag">'+R(p.v)+'</span></div>'}).join('')}
+function paga(i,como){var m=MS[i];var era=m.s;m.s='pg';m.d=como+', hoje';st.rec+=m.v;
+ if(m.n==='Lucas Andrade'&&!st.pago){st.pago=true;$('payBtn').outerHTML='<span class="tag ok">Pago</span>';$('payTx').textContent='Pago hoje. Recibo enviado no WhatsApp.'}
+ FEED.unshift({n:m.n,b:'branca',p:'Mensalidade paga ('+como.toLowerCase()+')',k:'+ '+R(m.v).slice(3),ok:1,nw:1});painel()}
+function dinheiro(i){var m=MS[i];
+ abre('<h3>Receber em dinheiro<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+esc(m.n)+' pagou '+R(m.v)+' na recepção? A mensalidade fica paga e o recibo vai pelo WhatsApp.</p><button class="cta" style="margin-top:14px;border-radius:12px" onclick="paga('+i+',\'Dinheiro\');$(\'sheet\').innerHTML=\'<h3>Pagamento registrado<button onclick=&quot;fecha()&quot; aria-label=&quot;Fechar&quot;>'+X.replace(/"/g,'&quot;')+'</button></h3><p>Recibo enviado pro WhatsApp.</p>\'">Confirmar pagamento</button>')}
+function cobra1(i){var m=MS[i],p=m.resp||m.n.split(' ')[0];
+ abre('<h3>Cobrança enviada<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Sai do WhatsApp da academia, com o Pix no valor exato.</p>'+wa('<div class="msg">Oi, '+esc(p)+'! A mensalidade de dezembro'+(m.resp?' do '+esc(m.n.split(',')[0]):'')+' ('+R(m.v)+') '+m.d+'. Segue o Pix copia e cola.\n\nQualquer dúvida, é só responder aqui.</div>')+'<div class="note">Quando o Pix cair, a mensalidade fica paga sozinha.</div>');m.d='cobrado hoje';financeiro()}
+function recibo(i){var m=MS[i];abre('<h3>Recibo<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><div class="pix"><b>'+esc($('nm').textContent)+'</b>Recebemos de '+esc(m.n)+' o valor de '+R(m.v)+', referente à mensalidade de dezembro ('+esc(m.p)+'). Pagamento: '+m.d+'.</div><button class="cta" style="margin-top:14px;border-radius:12px" onclick="this.outerHTML=\'<div class=note>Recibo reenviado pro WhatsApp.</div>\'">Reenviar no WhatsApp</button>')}
+
+/* abas do painel */
+[].forEach.call(document.querySelectorAll('#pnav button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#pnav button'),function(x){x.className=x===b?'on':'';$(x.dataset.p).classList.toggle('hide',x!==b)});if(b.dataset.p==='pAlu')alunos();if(b.dataset.p==='pFin')financeiro();window.scrollTo(0,0)}});
 
 function abre(h){$('sheet').innerHTML=h;$('sh').classList.remove('hide')}
 function fecha(){$('sh').classList.add('hide')}
