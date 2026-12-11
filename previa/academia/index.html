@@ -123,6 +123,21 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
 .scan.ok .line{display:none}.scan.ok .code{opacity:0}
 .scan .chk{position:absolute;inset:0;display:none;place-items:center}.scan.ok .chk{display:grid}
 .scan .chk svg{width:64px;height:64px;stroke:var(--ok);stroke-width:2.2}
+.fpr{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;padding:12px 16px;border:1px solid var(--ln);border-radius:12px;background:none;color:var(--mu);font:inherit;font-size:13.5px;text-align:left}
+.fpr b{color:var(--sig);font-weight:500}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;margin-top:10px;padding:14px;border:1px solid var(--ln2);border-radius:12px;background:var(--s2);color:var(--tx);font:inherit;text-align:left}
+.opt.on{border-color:var(--sig);background:rgba(76,155,255,.08)}
+.opt .m{flex:1}.opt b{display:block;font-weight:600;font-size:14.5px}.opt small{color:var(--mu);font-size:12.5px}
+.opt .rd{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid var(--ln2)}
+.opt.on .rd{border:5px solid var(--sig)}
+.cc{margin-top:14px;padding:18px;border-radius:14px;background:linear-gradient(135deg,#1F3B66,#13243F);border:1px solid rgba(255,255,255,.08)}
+.cc small{display:block;color:rgba(255,255,255,.6);font-size:11.5px;letter-spacing:.04em}
+.cc .nr{font-size:19px;letter-spacing:.12em;margin:22px 0 14px;font-variant-numeric:tabular-nums}
+.cc .rw{display:flex;justify-content:space-between;font-size:13px}
+.lock{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;color:var(--mu)}
+.lock .i{width:16px;height:16px;flex:none;margin-top:1px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--sig)}
 .pix{margin-top:14px;padding:14px;border:1px dashed var(--ln2);border-radius:12px;font-size:13px;color:var(--mu)}
 .pix b{color:var(--tx);font-weight:600;display:block;margin-bottom:4px}
 .note{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(56,214,155,.08);color:#BDEBD7;font-size:13.5px}
@@ -201,7 +216,8 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
  <div class="list" id="aulas"></div>
 
  <h2>Mensalidade</h2>
- <div class="bill"><div class="m"><b>R$ 189,90</b><small id="payTx">Plano 3x por semana. Vence em 10/12.</small></div><button class="btn p" id="payBtn">Pagar com Pix</button></div>
+ <div class="bill"><div class="m"><b>R$ 189,90</b><small id="payTx">Plano 3x por semana. Vence em 10/12.</small></div><button class="btn p" id="payBtn">Pagar</button></div>
+ <button class="fpr" id="fpRow" onclick="formas()"><span id="fpTx">Forma de pagamento: Pix todo mês</span><b>Mudar</b></button>
 
  <h2>Loja da academia <span>retirada na recepção</span></h2>
  <div class="list" id="shop"></div>
@@ -261,7 +277,13 @@ h2 span{font-size:12.5px;color:var(--mu2);font-weight:400}
   <h2>Mensalidades de dezembro <span>Pix, cartão ou dinheiro</span></h2>
   <div class="filt" id="fFin"></div>
   <div class="list" id="mens"></div>
-  <h2>Planos <span id="nPl"></span></h2>
+  <h2>Como os alunos pagam <span>o aluno escolhe no app</span></h2>
+  <div class="list">
+   <div class="r"><div class="m"><b>Pix todo mês</b><small>No vencimento o código chega no WhatsApp. Quando cai, fica pago sozinho.</small></div><span class="tag">128 alunos</span></div>
+   <div class="r"><div class="m"><b>Cartão automático</b><small>Cobrado sozinho no vencimento. Se recusar, o aluno recebe o Pix.</small></div><span class="tag ok">49 alunos</span></div>
+   <div class="r"><div class="m"><b>Dinheiro na recepção</b><small>Toque em Recebi na mensalidade e o recibo sai no WhatsApp.</small></div><span class="tag">7 alunos</span></div>
+  </div>
+ <h2>Planos <span id="nPl"></span></h2>
   <div class="list" id="planos"></div>
  </section>
 </main>
@@ -299,12 +321,40 @@ function presenca(){if(st.ck)return;st.ck=true;st.ckN++;st.aulas++;
  DIAS.push(8);gauge(true);
  FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Entrou no jiu-jitsu das 19:00',k:'18:56',nw:1});painel()}
 
-$('payBtn').onclick=function(){if(st.pago)return;
- abre('<h3>Pagar mensalidade<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Plano 3x por semana, dezembro.</p><div class="pix"><b>Pix de R$ 189,90</b>Código copia e cola gerado com a chave da academia, no valor exato da mensalidade.</div><button class="cta" style="margin-top:14px;border-radius:12px" onclick="pagar()">Copiar código e pagar</button>')};
-function pagar(){st.pago=true;st.rec+=189.9;MS[7].s='pg';MS[7].d='Pix, hoje';
+/* ===== pagamento do aluno: Pix ou cartão ===== */
+var EU={fp:'pix',card:null},pm='pix';
+var LOCK='<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function opt(id,on,t,d,fn){return '<button class="opt'+(on?' on':'')+'" onclick="'+fn+'(\''+id+'\')"><span class="rd"></span><span class="m"><b>'+t+'</b><small>'+d+'</small></span></button>'}
+$('payBtn').onclick=function(){if(st.pago)return;pm=EU.card?'card':'pix';pagaTela()};
+function pagaTela(){var v=R(meuValor());
+ abre('<h3>Pagar mensalidade<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Plano 3x por semana, dezembro. '+v+'.</p>'+
+ opt('pix',pm==='pix','Pix','Copia e cola no valor exato. Cai na hora.','escPm')+
+ opt('card',pm==='card','Cartão de crédito',EU.card?'Visa final '+EU.card+'. Cobra agora, sem digitar nada.':'Cadastre uma vez e pague com um toque. Pode deixar automático.','escPm')+
+ (pm==='pix'?'<div class="pix"><b>Pix de '+v+'</b>Código gerado com a chave da academia, no valor exato da mensalidade.</div><button class="cta" style="margin-top:14px;border-radius:12px" onclick="pagar(\'Pix\')">Copiar código e pagar</button>':
+  EU.card?'<button class="cta" style="margin-top:14px;border-radius:12px" onclick="pagar(\'Cartão\')">Pagar '+v+' no cartão final '+EU.card+'</button>':'<button class="cta" style="margin-top:14px;border-radius:12px" onclick="novoCartao(1)">Cadastrar cartão</button>'))}
+function escPm(id){pm=id;pagaTela()}
+function meuValor(){var a=AL.filter(function(x){return x.n==='Lucas Andrade'})[0];return a?val(a):189.9}
+function novoCartao(depois){
+ $('sheet').innerHTML='<h3>Cadastrar cartão<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Você digita os dados uma vez, na tela segura de pagamento. Depois é só tocar em pagar.</p>'+
+ '<div class="cc"><small>CARTÃO DE CRÉDITO</small><div class="nr">•••• •••• •••• 4821</div><div class="rw"><span>LUCAS ANDRADE</span><span>08/29</span></div></div>'+
+ '<label class="chk"><input type="checkbox" id="auto" checked> Cobrar automático todo mês no vencimento</label>'+
+ '<div class="lock">'+LOCK+'<span>O número do cartão fica guardado na empresa de pagamento, com criptografia. A academia vê só o final do cartão. Dá pra remover quando quiser.</span></div>'+
+ '<button class="cta" style="margin-top:14px;border-radius:12px" onclick="salvaCartao('+(depois?1:0)+')">Salvar cartão</button>'}
+function salvaCartao(depois){var au=$('auto').checked;EU.card='4821';EU.fp=au?'auto':'pix';
+ var a=AL.filter(function(x){return x.n==='Lucas Andrade'})[0];if(a){a.fp=au?'auto':'pix';a.cf='4821'}
+ fpTx();if(depois){pm='card';pagaTela();if(au)$('sheet').querySelector('p').textContent+=' A partir de janeiro o cartão é cobrado sozinho no dia 10.';return}
+ $('sheet').innerHTML='<h3>Cartão salvo<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Visa final 4821.</p><div class="note">'+(au?'Todo dia 10 a mensalidade é cobrada no cartão e o recibo chega no WhatsApp. Se o cartão recusar, você recebe o Pix como plano B.':'O cartão fica salvo pra pagar com um toque. O Pix continua chegando todo mês.')+'</div>'}
+function fpTx(){$('fpTx').textContent='Forma de pagamento: '+(EU.fp==='auto'?'cartão automático final '+EU.card:EU.card?'Pix, ou cartão final '+EU.card:'Pix todo mês')}
+function formas(){
+ abre('<h3>Forma de pagamento<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>Escolha como prefere pagar a mensalidade. Dá pra trocar quando quiser.</p>'+
+ opt('pix',EU.fp==='pix','Pix todo mês','No dia do vencimento chega o código no WhatsApp. Você paga quando quiser.','escFp')+
+ opt('auto',EU.fp==='auto','Cartão automático',EU.card?'Visa final '+EU.card+', cobrado sozinho todo dia 10.':'Cadastre o cartão e esqueça. Cobrado sozinho todo dia 10.','escFp')+
+ (EU.card?'<button class="btn" style="margin-top:14px" onclick="EU.card=null;EU.fp=\'pix\';var a=AL.filter(function(x){return x.n===\'Lucas Andrade\'})[0];if(a){a.fp=\'pix\';a.cf=null}fpTx();formas()">Remover cartão</button>':''))}
+function escFp(id){if(id==='auto'&&!EU.card){novoCartao(0);return}EU.fp=id;var a=AL.filter(function(x){return x.n==='Lucas Andrade'})[0];if(a)a.fp=id;fpTx();formas()}
+function pagar(como){var v=meuValor();st.pago=true;st.rec+=v;MS[7].s='pg';MS[7].d=como.toLowerCase()+', hoje';
  $('payBtn').outerHTML='<span class="tag ok">Pago</span>';$('payTx').textContent='Pago hoje. Recibo enviado no WhatsApp.';
- FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Pagou a mensalidade com Pix',k:'+ 189,90',ok:1,nw:1});painel();
- $('sheet').innerHTML='<h3>Pagamento confirmado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>O Pix caiu na conta da academia e o recibo foi para o seu WhatsApp.</p><div class="note">No painel da academia, a mensalidade já aparece como paga.</div>'}
+ FEED.unshift({n:'Lucas Andrade',b:'azul',p:'Pagou a mensalidade '+(como==='Pix'?'com Pix':'no cartão'),k:'+ '+R(v).slice(3),ok:1,nw:1});painel();
+ $('sheet').innerHTML='<h3>Pagamento confirmado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+(como==='Pix'?'O Pix caiu na conta da academia':'O cartão final '+EU.card+' foi aprovado')+' e o recibo foi para o seu WhatsApp.</p><div class="note">No painel da academia, a mensalidade já aparece como paga.</div>'}
 
 var S=[{n:'Kimono trançado A2',p:429.9,q:4},{n:'Rashguard da equipe',p:149.9,q:11},{n:'Luva de muay thai 14 oz',p:259.9,q:2},{n:'Protetor bucal',p:39.9,q:23}];
 var sep={};
@@ -341,14 +391,14 @@ $('cobrarBtn').onclick=function(){var q=st.atr,n=0;MS.forEach(function(m){if(m.s
 var PL=[{n:'Jiu-jitsu 3x por semana',v:189.9},{n:'Jiu-jitsu livre',v:209.9},{n:'Muay thai 2x por semana',v:159.9},{n:'Kids 2x por semana',v:169.9},{n:'Combo jiu-jitsu + muay thai',v:249.9},{n:'Boxe 2x por semana',v:189.9}];
 var FX={'Jiu-jitsu':['Branca','Azul','Roxa','Marrom','Preta'],'Jiu-jitsu kids':['Branca','Cinza e branca','Cinza','Cinza e preta','Amarela e branca','Amarela','Amarela e preta','Laranja e branca','Laranja','Laranja e preta','Verde e branca','Verde','Verde e preta'],'Muay thai':['Sem graduação','Prajied branco','Prajied amarelo'],'Boxe':['Sem graduação']};
 var BC={Branca:'branca',Azul:'azul',Roxa:'roxa',Marrom:'marrom',Preta:'preta',Cinza:'cinza','Cinza e branca':'cinza','Cinza e preta':'cinza',Amarela:'amarela','Amarela e branca':'amarela','Amarela e preta':'amarela'};
-var AL=[{n:'Lucas Andrade',w:'(61) 99812-4410',m:'Jiu-jitsu',f:'Azul',g:2,p:0,s:'ok'},{n:'Ana Paula Ribeiro',w:'(61) 98134-2207',m:'Jiu-jitsu',f:'Roxa',g:0,p:1,s:'ok',v:169.9,mt:'Desconto família'},{n:'Diego Martins',w:'(61) 99640-1188',m:'Jiu-jitsu',f:'Branca',g:3,p:0,s:'ok'},{n:'Theo, 9 anos',w:'resp. Fernanda (61) 99277-0391',m:'Jiu-jitsu kids',f:'Amarela e branca',g:0,p:3,s:'at',kid:1},{n:'Carla Souza',w:'(61) 98520-6634',m:'Jiu-jitsu',f:'Marrom',g:1,p:0,s:'ok'},{n:'Bruno Lima',w:'(61) 99105-7720',m:'Muay thai',f:'Sem graduação',g:0,p:2,s:'at'},{n:'Juliana Freitas',w:'(61) 98877-3015',m:'Jiu-jitsu',f:'Azul',g:1,p:0,s:'ok',v:0,mt:'Bolsista'},{n:'Marcos Vieira',w:'(61) 99433-8862',m:'Boxe',f:'Sem graduação',g:0,p:5,s:'at'}];
+var AL=[{n:'Lucas Andrade',w:'(61) 99812-4410',m:'Jiu-jitsu',f:'Azul',g:2,p:0,s:'ok'},{n:'Ana Paula Ribeiro',w:'(61) 98134-2207',m:'Jiu-jitsu',f:'Roxa',g:0,p:1,s:'ok',v:169.9,mt:'Desconto família'},{n:'Diego Martins',w:'(61) 99640-1188',m:'Jiu-jitsu',f:'Branca',g:3,p:0,s:'ok',fp:'auto',cf:'7302'},{n:'Theo, 9 anos',w:'resp. Fernanda (61) 99277-0391',m:'Jiu-jitsu kids',f:'Amarela e branca',g:0,p:3,s:'at',kid:1},{n:'Carla Souza',w:'(61) 98520-6634',m:'Jiu-jitsu',f:'Marrom',g:1,p:0,s:'ok',fp:'auto',cf:'1188'},{n:'Bruno Lima',w:'(61) 99105-7720',m:'Muay thai',f:'Sem graduação',g:0,p:2,s:'at'},{n:'Juliana Freitas',w:'(61) 98877-3015',m:'Jiu-jitsu',f:'Azul',g:1,p:0,s:'ok',v:0,mt:'Bolsista'},{n:'Marcos Vieira',w:'(61) 99433-8862',m:'Boxe',f:'Sem graduação',g:0,p:5,s:'at'}];
 var fa='todos';
 var SA={ok:['Em dia','ok'],at:['Atrasada','al'],nv:['Convite enviado','']};
 function alunos(){var q=($('busca').value||'').toLowerCase();
  var F=[['todos','Todos'],['at','Mensalidade atrasada'],['kids','Kids'],['nv','Novos']];
  $('fAlu').innerHTML=F.map(function(f){return '<button class="'+(fa===f[0]?'on':'')+'" onclick="fa=\''+f[0]+'\';alunos()">'+f[1]+'</button>'}).join('');
  var L=AL.filter(function(a){return (!q||(a.n+a.w).toLowerCase().indexOf(q)>=0)&&(fa==='todos'||(fa==='kids'?a.kid:a.s===fa))});
- $('alunos').innerHTML=L.length?L.map(function(a){var i=AL.indexOf(a),v=val(a),esp=v!==PL[a.p].v;return '<button class="r rb" onclick="editaAluno('+i+')">'+chip(a.n,BC[a.f]||'branca')+'<div class="m"><b>'+esc(a.n)+'</b><small>'+esc(a.m+', '+a.f.toLowerCase()+(a.g?', '+a.g+'º grau':''))+'<br>'+esc(PL[a.p].n)+' · <span class="'+(esp?'vesp':'')+'">'+(v===0?'não paga':R(v))+(a.mt?' ('+esc(a.mt.toLowerCase())+')':'')+'</span></small></div><span class="tag '+SA[a.s][1]+'">'+SA[a.s][0]+'</span></button>'}).join(''):'<p class="foot" style="margin:18px 0">Nenhum aluno encontrado.</p>'}
+ $('alunos').innerHTML=L.length?L.map(function(a){var i=AL.indexOf(a),v=val(a),esp=v!==PL[a.p].v;return '<button class="r rb" onclick="editaAluno('+i+')">'+chip(a.n,BC[a.f]||'branca')+'<div class="m"><b>'+esc(a.n)+'</b><small>'+esc(a.m+', '+a.f.toLowerCase()+(a.g?', '+a.g+'º grau':''))+'<br>'+esc(PL[a.p].n)+' · <span class="'+(esp?'vesp':'')+'">'+(v===0?'não paga':R(v))+(a.mt?' ('+esc(a.mt.toLowerCase())+')':'')+'</span>'+(v===0?'':' · '+(a.fp==='auto'?'cartão automático':'Pix'))+'</small></div><span class="tag '+SA[a.s][1]+'">'+SA[a.s][0]+'</span></button>'}).join(''):'<p class="foot" style="margin:18px 0">Nenhum aluno encontrado.</p>'}
 function val(a){return a.v==null?PL[a.p].v:a.v}
 function numBR(t){t=String(t).replace(/[^\d,\.]/g,'');if(t.indexOf(',')>=0)t=t.replace(/\./g,'').replace(',','.');var n=parseFloat(t);return isNaN(n)?null:Math.round(n*100)/100}
 function fmtIn(v){return v.toFixed(2).replace('.',',')}
@@ -359,7 +409,10 @@ function editaAluno(i){var a=AL[i],v=val(a);
  '<label class="fld"><span>Quanto este aluno paga por mês</span><div class="money"><i>R$</i><input id="eV" inputmode="decimal" value="'+fmtIn(v)+'"></div></label>'+
  '<div class="filt" id="eQ"><button type="button" data-q="plano">Valor do plano</button><button type="button" data-q="10">10% off</button><button type="button" data-q="20">20% off</button><button type="button" data-q="0">Não paga</button></div>'+
  '<label class="fld"><span>Motivo (só a academia vê)</span><select id="eM">'+MOT.map(function(m){return '<option value="'+m+'"'+(m===(a.mt||'')?' selected':'')+'>'+(m||'Nenhum, paga o valor do plano')+'</option>'}).join('')+'</select></label>'+
- '<p class="note" id="eN" style="margin-top:12px"></p><p class="err" id="eErr"></p>'+
+ '<p class="note" id="eN" style="margin-top:12px"></p>'+
+ '<label class="fld"><span>Forma de pagamento</span><select id="eF"><option value="pix"'+(a.fp!=='auto'?' selected':'')+'>Pix todo mês (código no WhatsApp)</option><option value="auto"'+(a.fp==='auto'?' selected':'')+'>Cartão automático'+(a.cf?' (final '+a.cf+')':'')+'</option></select></label>'+
+ '<p class="foot" id="eFn" style="margin:6px 0 0;text-align:left">'+(a.cf?'Cartão final '+a.cf+' cadastrado pelo aluno. A academia vê só o final.':'O cartão é o aluno que cadastra, pelo app. Se escolher cartão, ele recebe o link no WhatsApp.')+'</p>'+
+ '<p class="err" id="eErr"></p>'+
  '<button class="cta" style="margin-top:6px;border-radius:12px" id="eS">Salvar valor</button>');
  var nota=function(){var n=numBR($('eV').value),pv=PL[+$('eP').value].v;$('eN').textContent=n===null?'':n===0?'Não recebe cobrança. Continua marcando presença e reservando aula normalmente.':n<pv?'Paga '+R(pv-n)+' a menos que o plano ('+Math.round((1-n/pv)*100)+'% de desconto). As cobranças e o Pix já saem com '+R(n)+'.':n>pv?'Paga '+R(n-pv)+' a mais que o plano.':'Paga o valor normal do plano.'};
  $('eV').oninput=nota;$('eP').onchange=function(){$('eV').value=fmtIn(PL[+this.value].v);$('eM').value='';nota()};
@@ -370,14 +423,14 @@ function editaAluno(i){var a=AL[i],v=val(a);
 function salvaValor(i){var a=AL[i],n=numBR($('eV').value),p=+$('eP').value;
  if(n===null||n<0){$('eErr').textContent='Escreva o valor em reais, por exemplo 150,00.';$('eV').focus();return}
  if(n>5000){$('eErr').textContent='Esse valor parece alto demais. Confira.';$('eV').focus();return}
- a.p=p;a.v=n===PL[p].v?null:n;a.mt=a.v==null?'':($('eM').value||'Valor combinado');
+ var fp=$('eF').value,lk=fp==='auto'&&!a.cf&&a.fp!=='auto';a.fp=fp;a.p=p;a.v=n===PL[p].v?null:n;a.mt=a.v==null?'':($('eM').value||'Valor combinado');
  var m=MS.filter(function(x){return x.n===a.n})[0],msg='';
  if(m&&m.s!=='pg'){var old=m.v;if(m.a0)st.adj=(st.adj||0)+(n-old);m.v=n;m.p=PL[p].n;
   if(n===0){m.s='is';m.d='bolsista'}else if(m.s==='is'){m.s='av';m.d='vence dia 10';if(!m.a0){m.a0=1;st.adj=(st.adj||0)+n}}
   msg='A mensalidade de dezembro, que ainda não foi paga, já mudou para '+(n===0?'isenta':R(n))+'.'}
  else msg=m?'Dezembro já está pago. O novo valor vale a partir de janeiro.':'O novo valor vale a partir da próxima cobrança.';
  alunos();painel();
- $('sheet').innerHTML='<h3>Valor salvo<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+esc(a.n)+' agora paga '+(n===0?'nada (bolsista)':R(n)+' por mês')+(a.mt?', '+esc(a.mt.toLowerCase()):'')+'.</p><div class="note">'+msg+' O motivo fica só no painel, o aluno não vê.</div>'}
+ $('sheet').innerHTML='<h3>Valor salvo<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+esc(a.n)+' agora paga '+(n===0?'nada (bolsista)':R(n)+' por mês')+(a.mt?', '+esc(a.mt.toLowerCase()):'')+'.</p><div class="note">'+msg+' O motivo fica só no painel, o aluno não vê.</div>'+(lk?wa('<div class="msg">Oi, '+esc(a.n.split(/[ ,]/)[0])+'! Pra sua mensalidade cair sozinha no cartão todo mês, cadastre ele aqui (leva 1 minuto):\nsuaacademia.app/cartao</div>'):'')}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 $('busca').oninput=alunos;
 function faixas(){var m=$('cMod').value,o=FX[m];$('cFx').innerHTML=o.map(function(f){return '<option>'+f+'</option>'}).join('');$('cGrWrap').classList.toggle('hide',o.length<2&&m!=='Jiu-jitsu');
@@ -394,6 +447,7 @@ $('novoBtn').onclick=function(){
  '<div class="two"><label class="fld"><span>Faixa atual</span><select id="cFx"></select></label><label class="fld" id="cGrWrap"><span>Graus</span><select id="cGr"><option value="0">Nenhum</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>'+
  '<div class="two"><label class="fld"><span>Plano</span><select id="cPl">'+PL.map(function(p,i){return '<option value="'+i+'">'+p.n+' · '+R(p.v)+'</option>'}).join('')+'</select></label><label class="fld"><span>Vencimento</span><select id="cVc"><option>Dia 5</option><option selected>Dia 10</option><option>Dia 15</option><option>Dia 20</option></select></label></div>'+
  '<label class="fld"><span>Quanto paga por mês (mude se tiver desconto)</span><div class="money"><i>R$</i><input id="cVal" inputmode="decimal"></div></label>'+
+ '<label class="fld"><span>Forma de pagamento</span><select id="cFp"><option value="pix">Pix todo mês (código no WhatsApp)</option><option value="auto">Cartão automático (o aluno cadastra pelo link)</option></select></label>'+
  '<p class="err" id="cErr"></p><button class="cta" style="margin-top:10px;border-radius:12px" type="submit">Cadastrar e enviar convite</button></form>');
  faixas();$('cVal').value=fmtIn(PL[+$('cPl').value].v);$('cPl').onchange=function(){$('cVal').value=fmtIn(PL[+this.value].v)};$('cMod').onchange=function(){faixas();$('cVal').value=fmtIn(PL[+$('cPl').value].v)};$('cNasc').onchange=menor;
  $('fCad').onsubmit=function(e){e.preventDefault();cadastra()};setTimeout(function(){$('cNome').focus()},250)};
@@ -405,11 +459,11 @@ function cadastra(){var n=$('cNome').value.trim(),w=$('cWa').value.trim(),k=idad
  var m=$('cMod').value,f=$('cFx').value,g=+$('cGr').value,p=+$('cPl').value,pn=n.split(' ')[0],vv=numBR($('cVal').value);
  if(vv===null||vv<0){$('cErr').textContent='Confira o valor da mensalidade.';$('cVal').focus();return}
  var nome=k?n.split(' ')[0]+', '+idade()+' anos':n;
- AL.unshift({n:nome,w:k?'resp. '+rn.split(' ')[0]+' '+rw:w,m:m,f:f,g:g,p:p,s:'nv',kid:k,v:vv===PL[p].v?null:vv,mt:vv===PL[p].v?'':(vv===0?'Bolsista':'Valor combinado')});
+ AL.unshift({n:nome,w:k?'resp. '+rn.split(' ')[0]+' '+rw:w,m:m,f:f,g:g,p:p,s:'nv',kid:k,fp:$('cFp').value,v:vv===PL[p].v?null:vv,mt:vv===PL[p].v?'':(vv===0?'Bolsista':'Valor combinado')});
  st.ativos++;$('kAt').textContent=st.ativos;$('kAtS').textContent='+'+(st.ativos-173)+' este mês';fa='todos';$('busca').value='';alunos();
  var para=k?rn.split(' ')[0]:pn;
  $('sheet').innerHTML='<h3>Aluno cadastrado<button onclick="fecha()" aria-label="Fechar">'+X+'</button></h3><p>'+esc(n)+' já está na lista. O convite saiu pelo WhatsApp da academia.</p>'+
- wa('<div class="msg">Oi, '+esc(para)+'! '+(k?'O cadastro do '+esc(pn)+' na ':'Seu cadastro na ')+esc($('nm').textContent)+' está pronto. Entra pelo link pra '+(k?'acompanhar os treinos e a mensalidade dele':'reservar aulas, marcar presença e pagar a mensalidade')+':\nsuaacademia.app/entrar</div>')+
+ wa('<div class="msg">Oi, '+esc(para)+'! '+(k?'O cadastro do '+esc(pn)+' na ':'Seu cadastro na ')+esc($('nm').textContent)+' está pronto. Entra pelo link pra '+(k?'acompanhar os treinos e a mensalidade dele':'reservar aulas, marcar presença e pagar a mensalidade')+':\nsuaacademia.app/entrar'+($('cFp').value==='auto'?'\n\nNo primeiro acesso, é só cadastrar o cartão e a mensalidade cai sozinha todo mês.':'')+'</div>')+
  '<div class="note">Plano '+esc(PL[p].n)+', '+(vv===0?'sem mensalidade (bolsista)':R(vv)+' por mês')+', vencimento '+$('cVc').value.toLowerCase()+'. A primeira cobrança já entra no financeiro.</div>'}
 
 /* ===== presença marcada pela academia ===== */
@@ -424,7 +478,7 @@ function marca(i){var a=MAN[i],h='18:5'+(4+i%5);a.ok=h;st.ckN++;
 
 /* ===== financeiro ===== */
 var MS=[{n:'Theo, 9 anos',p:'Kids 2x por semana',v:169.9,s:'at',d:'venceu 05/12',resp:'Fernanda'},{n:'Bruno Lima',p:'Muay thai 2x por semana',v:159.9,s:'at',d:'venceu 05/12'},{n:'Marcos Vieira',p:'Boxe 2x por semana',v:189.9,s:'at',d:'venceu 05/12'},{n:'Patrícia Gomes',p:'Jiu-jitsu 3x por semana',v:189.9,s:'at',d:'venceu 05/12'},{n:'Henrique Alves',p:'Jiu-jitsu 3x por semana',v:189.9,s:'at',d:'venceu 05/12'},{n:'Sofia Mendes',p:'Jiu-jitsu 3x por semana',v:189.9,s:'at',d:'venceu 05/12'},{n:'Ricardo Teles',p:'Jiu-jitsu livre',v:209.9,s:'at',d:'venceu 05/12'},
- {n:'Lucas Andrade',p:'Jiu-jitsu 3x por semana',v:189.9,s:'av',d:'vence 10/12'},{n:'Juliana Freitas',p:'Jiu-jitsu 3x por semana',v:0,s:'is',d:'bolsista'},{n:'Ana Paula Ribeiro',p:'Jiu-jitsu livre',v:169.9,s:'pg',d:'Pix, 03/12'},{n:'Carla Souza',p:'Jiu-jitsu 3x por semana',v:189.9,s:'pg',d:'Pix, hoje'},{n:'Diego Martins',p:'Jiu-jitsu 3x por semana',v:189.9,s:'pg',d:'cartão, 01/12'}];
+ {n:'Lucas Andrade',p:'Jiu-jitsu 3x por semana',v:189.9,s:'av',d:'vence 10/12'},{n:'Juliana Freitas',p:'Jiu-jitsu 3x por semana',v:0,s:'is',d:'bolsista'},{n:'Ana Paula Ribeiro',p:'Jiu-jitsu livre',v:169.9,s:'pg',d:'Pix, 03/12'},{n:'Carla Souza',p:'Jiu-jitsu 3x por semana',v:189.9,s:'pg',d:'cartão automático, 10/12'},{n:'Diego Martins',p:'Jiu-jitsu 3x por semana',v:189.9,s:'pg',d:'cartão automático, 01/12'}];
 MS.forEach(function(m){if(m.s==='av')m.a0=1});var ff='at';
 var SF={at:['Atrasada','al'],av:['A vencer',''],pg:['Paga','ok'],is:['Isento','']};
 function financeiro(){
